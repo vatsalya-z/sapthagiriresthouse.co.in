@@ -1,0 +1,42 @@
+import { RoomsHero } from "@/components/rooms/RoomsHero";
+import { RoomsGrid } from "@/components/rooms/RoomsGrid";
+import { RoomsFacilities } from "@/components/rooms/RoomsFacilities";
+import { RoomsFAQ } from "@/components/rooms/RoomsFAQ";
+import { RoomsBookingCTA } from "@/components/rooms/RoomsBookingCTA";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { createPageMetadata } from "@/lib/seo";
+import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/schema";
+
+export const metadata = createPageMetadata({
+  title: "Our Rooms",
+  description:
+    "Explore Double Bed Room, Multi Bed Room, and Group Room accommodation at Sapthagiri Rest House in Balaji Nagar, Tirumala for pilgrims, families, and groups.",
+  path: "/rooms",
+  image: "/images/rooms/double-bed-room.jpg",
+});
+
+export default function RoomsPage() {
+  return (
+    <>
+      <JsonLd
+        data={[
+          getWebPageSchema({
+            title: "Rooms at Sapthagiri Rest House",
+            description:
+              "Comfortable Double Bed, Multi Bed, and Group Room accommodation at Sapthagiri Rest House in Balaji Nagar, Tirumala.",
+            path: "/rooms",
+          }),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Rooms", path: "/rooms" },
+          ]),
+        ]}
+      />
+      <RoomsHero />
+      <RoomsGrid />
+      <RoomsFacilities />
+      <RoomsFAQ />
+      <RoomsBookingCTA />
+    </>
+  );
+}
