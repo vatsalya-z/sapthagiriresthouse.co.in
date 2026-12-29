@@ -79,7 +79,13 @@ export interface FeatureItem {
   id: string;
   title: string;
   description: string;
-  iconName: "bed" | "map-pin" | "users" | "shield-check";
+  iconName:
+    | "bed"
+    | "map-pin"
+    | "users"
+    | "shield-check"
+    | "clock"
+    | "whatsapp";
 }
 
 export type BlogTabCategory =
@@ -122,4 +128,5 @@ export interface BlogPost {
   featured?: boolean;
   popular?: boolean;
   sections: BlogSection[];
+  faqs?: FAQItem[];
 }

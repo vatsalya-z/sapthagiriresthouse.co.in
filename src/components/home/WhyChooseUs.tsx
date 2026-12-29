@@ -1,13 +1,21 @@
-import { BedDouble, MapPin, ShieldCheck, Users } from "lucide-react";
+import type { IconType } from "react-icons";
+import { FiClock, FiMapPin, FiShield, FiUsers } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { MdOutlineBed } from "react-icons/md";
 import { homepageFeatures } from "@/data/faqs";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { BorderBeam } from "@/components/ui/BorderBeam";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import { Reveal } from "@/components/ui/Reveal";
 import type { FeatureItem } from "@/types";
 
-const iconMap: Record<FeatureItem["iconName"], typeof BedDouble> = {
-  bed: BedDouble,
-  "map-pin": MapPin,
-  users: Users,
-  "shield-check": ShieldCheck,
+const iconMap: Record<FeatureItem["iconName"], IconType> = {
+  bed: MdOutlineBed,
+  "map-pin": FiMapPin,
+  users: FiUsers,
+  "shield-check": FiShield,
+  clock: FiClock,
+  whatsapp: FaWhatsapp,
 };
 
 export function WhyChooseUs() {
@@ -17,40 +25,36 @@ export function WhyChooseUs() {
       className="bg-ivory py-16 sm:py-20"
     >
       <div className="container-editorial">
-        <Reveal className="flex flex-col items-start justify-between gap-4 border-b border-border pb-8 sm:flex-row sm:items-end">
-          <div>
-            <span className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-gold">
-              Hospitality Essentials
-            </span>
-            <h2
-              id="why-stay-heading"
-              className="mt-2 font-serif text-[clamp(1.9rem,3vw,2.5rem)] font-semibold leading-tight text-ink"
-            >
-              Why Stay With Us?
-            </h2>
-          </div>
-          <p className="max-w-sm font-sans text-sm leading-relaxed text-muted">
-            Simple, dependable accommodation designed around the needs of
-            pilgrims, families and groups visiting Tirumala.
-          </p>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Hospitality Essentials"
+            title="Why Stay With Us?"
+            titleId="why-stay-heading"
+            description="Simple, dependable accommodation designed around the needs of pilgrims, families and groups visiting Tirumala."
+            align="center"
+            showHairlines
+          />
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {homepageFeatures.map((feature, index) => {
             const Icon = iconMap[feature.iconName];
             return (
-              <Reveal key={feature.id} delay={index * 0.06}>
-                <div className="group h-full rounded-lg border border-border/80 bg-surface/60 p-6 transition-colors duration-200 hover:border-gold/70 hover:bg-surface">
+              <Reveal key={feature.id} delay={index * 0.05} className="h-full">
+                <TiltCard3D className="h-full" maxTilt={5}>
+                  <div className="group relative h-full overflow-hidden rounded-xl border border-border/90 bg-surface p-6 transition-colors duration-200 hover:border-gold/75">
+                  <BorderBeam delaySeconds={index * 1.4} durationSeconds={9} />
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-beige/60 text-gold transition-colors duration-200 group-hover:bg-forest group-hover:text-ivory">
-                    <Icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 font-serif text-[1.28rem] font-semibold leading-snug text-ink">
+                  <h3 className="mt-4 font-serif text-[1.35rem] font-semibold leading-snug text-ink">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 font-sans text-[0.86rem] leading-[1.6] text-muted">
+                  <p className="mt-2 font-sans text-[0.88rem] leading-[1.65] text-muted">
                     {feature.description}
                   </p>
-                </div>
+                  </div>
+                </TiltCard3D>
               </Reveal>
             );
           })}

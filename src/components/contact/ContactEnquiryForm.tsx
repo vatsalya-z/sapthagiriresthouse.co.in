@@ -5,19 +5,20 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
-  BedDouble,
-  Calendar,
-  CheckCircle2,
-  Mail,
-  MessageCircle,
-  MessageSquare,
-  Phone,
-  RotateCcw,
-  User,
-  Users,
-} from "lucide-react";
+  FiCalendar,
+  FiCheckCircle,
+  FiMail,
+  FiMessageSquare,
+  FiPhone,
+  FiRotateCcw,
+  FiUser,
+  FiUsers,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { MdOutlineBed } from "react-icons/md";
 import { business } from "@/data/business";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 
 function getTodayISO() {
   const now = new Date();
@@ -110,7 +111,7 @@ function formatWhatsAppEnquiry(values: EnquiryFormValues): string {
   return lines.join("\n");
 }
 
-export function ContactEnquiryForm() {
+export function ContactEnquiryForm({ sticky = true }: { sticky?: boolean } = {}) {
   const [submittedState, setSubmittedState] = useState<{
     whatsappUrl: string;
     summary: EnquiryFormValues;
@@ -140,6 +141,11 @@ export function ContactEnquiryForm() {
   const onSubmit = (values: EnquiryFormValues) => {
     const message = formatWhatsAppEnquiry(values);
     const whatsappUrl = buildWhatsAppUrl({ message });
+    // Strictly non-PII conversion metadata only (never send name/phone/email/message).
+    trackEvent("enquiry_form_submit", {
+      room_preference: values.roomPreference || "unspecified",
+      guest_group: values.guests,
+    });
     setSubmittedState({ whatsappUrl, summary: values });
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   };
@@ -157,7 +163,11 @@ export function ContactEnquiryForm() {
     }`;
 
   return (
-    <div className="rounded-2xl border border-border bg-beige/45 p-6 shadow-[0_6px_24px_rgba(37,39,32,0.04)] sm:p-7 lg:sticky lg:top-24">
+    <div
+      className={`rounded-2xl border border-border bg-beige/45 p-6 shadow-[0_6px_24px_rgba(37,39,32,0.04)] sm:p-7 ${
+        sticky ? "lg:sticky lg:top-24" : "h-full"
+      }`}
+    >
       <div className="inline-flex items-center gap-3">
         <span className="h-px w-6 bg-gold" aria-hidden="true" />
         <h2 className="font-serif text-[clamp(1.65rem,2.4vw,2rem)] font-semibold leading-tight text-ink">
@@ -172,7 +182,7 @@ export function ContactEnquiryForm() {
       {submittedState ? (
         <div role="status" className="mt-6 space-y-5 rounded-xl border border-forest/25 bg-surface p-5">
           <div className="flex items-start gap-3">
-            <CheckCircle2
+            <FiCheckCircle
               className="mt-0.5 h-6 w-6 shrink-0 text-forest"
               aria-hidden="true"
             />
@@ -220,7 +230,7 @@ export function ContactEnquiryForm() {
               rel="noopener noreferrer"
               className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 font-sans text-[0.9rem] font-semibold text-ivory transition-colors hover:bg-deep-green"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
               <span>Open WhatsApp Enquiry</span>
             </a>
             <button
@@ -228,7 +238,7 @@ export function ContactEnquiryForm() {
               onClick={handleReset}
               className="inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full border border-border bg-ivory px-4 py-2 font-sans text-[0.83rem] font-medium text-ink transition-colors hover:border-forest"
             >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <FiRotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Send Another Enquiry</span>
             </button>
           </div>
@@ -244,7 +254,7 @@ export function ContactEnquiryForm() {
               Full Name <span className="text-red-700" aria-hidden="true">*</span>
             </label>
             <div className="relative">
-              <User
+              <FiUser
                 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                 aria-hidden="true"
               />
@@ -275,7 +285,7 @@ export function ContactEnquiryForm() {
               Phone Number <span className="text-red-700" aria-hidden="true">*</span>
             </label>
             <div className="relative">
-              <Phone
+              <FiPhone
                 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                 aria-hidden="true"
               />
@@ -306,7 +316,7 @@ export function ContactEnquiryForm() {
               Email Address
             </label>
             <div className="relative">
-              <Mail
+              <FiMail
                 className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                 aria-hidden="true"
               />
@@ -338,7 +348,7 @@ export function ContactEnquiryForm() {
                 Check-in Date <span className="text-red-700" aria-hidden="true">*</span>
               </label>
               <div className="relative">
-                <Calendar
+                <FiCalendar
                   className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                   aria-hidden="true"
                 />
@@ -367,7 +377,7 @@ export function ContactEnquiryForm() {
                 Check-out Date <span className="text-red-700" aria-hidden="true">*</span>
               </label>
               <div className="relative">
-                <Calendar
+                <FiCalendar
                   className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                   aria-hidden="true"
                 />
@@ -399,7 +409,7 @@ export function ContactEnquiryForm() {
                 Number of Guests <span className="text-red-700" aria-hidden="true">*</span>
               </label>
               <div className="relative">
-                <Users
+                <FiUsers
                   className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                   aria-hidden="true"
                 />
@@ -433,7 +443,7 @@ export function ContactEnquiryForm() {
                 Room Preference
               </label>
               <div className="relative">
-                <BedDouble
+                <MdOutlineBed
                   className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                   aria-hidden="true"
                 />
@@ -462,7 +472,7 @@ export function ContactEnquiryForm() {
               Message
             </label>
             <div className="relative">
-              <MessageSquare
+              <FiMessageSquare
                 className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-muted"
                 aria-hidden="true"
               />
@@ -487,7 +497,7 @@ export function ContactEnquiryForm() {
             type="submit"
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 font-sans text-[0.92rem] font-semibold text-ivory shadow-[0_4px_14px_rgba(25,55,40,0.2)] transition-colors hover:bg-deep-green"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
             <span>Send Enquiry on WhatsApp</span>
           </button>
 

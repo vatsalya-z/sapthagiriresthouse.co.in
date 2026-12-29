@@ -1,5 +1,9 @@
 import { business } from "@/data/business";
-import type { BlogPost } from "@/types";
+import { rooms } from "@/data/rooms";
+import { galleryItems } from "@/data/gallery";
+import { blogPosts } from "@/data/blog";
+import { getPageKeywords } from "@/data/seo/keywordMap";
+import type { BlogPost, FAQItem } from "@/types";
 
 export function getOrganizationSchema() {
   const org: Record<string, unknown> = {
@@ -8,6 +12,8 @@ export function getOrganizationSchema() {
     "@id": `${business.domain}/#organization`,
     name: business.name,
     url: business.domain,
+    logo: `${business.domain}/icon.svg`,
+    areaServed: "Tirumala, Tirupati Urban, Andhra Pradesh, India",
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.street,
@@ -44,20 +50,20 @@ export function getWebSiteSchema() {
 }
 
 /**
- * Hotel structured data strictly restricted to verified business details.
- * Omits unverified prices, star classification, amenities, and aggregateRating.
+ * Hotel / LodgingBusiness structured data strictly restricted to verified business details.
+ * Omits unverified prices, star classification, amenities, and aggregateRating schema.
  */
 export function getHotelSchema() {
   const hotel: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "Hotel",
+    "@type": ["Hotel", "LodgingBusiness"],
     "@id": `${business.domain}/#hotel`,
     name: business.name,
     description:
       "Sapthagiri Rest House in Balaji Nagar, Tirumala provides comfortable accommodation for pilgrims, families and groups visiting Sri Venkateswara Swamy Temple.",
     url: business.domain,
     image: [
-      `${business.domain}/images/exterior/sapthagiri-hero-exterior.jpg`,
+      `${business.domain}/images/exterior/sapthagiri-rest-house-exterior.jpg`,
       `${business.domain}/images/rooms/double-bed-room.jpg`,
       `${business.domain}/images/rooms/multi-bed-room.jpg`,
       `${business.domain}/images/rooms/group-room.jpg`,
@@ -72,6 +78,12 @@ export function getHotelSchema() {
     },
     checkinTime: business.checkInISO,
     checkoutTime: business.checkOutISO,
+    areaServed: "Tirumala, Tirupati Urban, Andhra Pradesh, India",
+    knowsAbout: [
+      "Tirumala Pilgrim Accommodation",
+      "Family and Group Rooms in Tirumala",
+      "Balaji Nagar Tirumala Stay",
+    ],
     hasMap: business.googleMapsUrl,
   };
 
@@ -85,19 +97,28 @@ export function getHotelSchema() {
   return hotel;
 }
 
+export type SchemaWebPageType =
+  | "WebPage"
+  | "AboutPage"
+  | "ContactPage"
+  | "CollectionPage"
+  | "ImageGallery";
+
 export function getWebPageSchema({
   title,
   description,
   path,
+  pageType = "WebPage",
 }: {
   title: string;
   description: string;
   path: string;
+  pageType?: SchemaWebPageType;
 }) {
   const url = path === "/" ? business.domain : `${business.domain}${path}`;
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": pageType,
     "@id": `${url}#webpage`,
     url,
     name: title,
@@ -124,8 +145,90 @@ export function getBreadcrumbSchema(
   };
 }
 
+/**
+ * ItemList of HotelRoom entries derived strictly from verified room catalog fields.
+ * Omits unverified pricing, exact maxOccupancy numbers, or unverified amenities.
+ */
+export function getRoomsItemListSchema(listPath = "/rooms") {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${business.domain}${listPath}#rooms-list`,
+    name: `Accommodation Room Types at ${business.name}`,
+    numberOfItems: rooms.length,
+    itemListElement: rooms.map((room, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "HotelRoom",
+        name: room.name,
+        description: room.shortDescription,
+        url: `${business.domain}/rooms#${room.slug}`,
+        image: `${business.domain}${room.image}`,
+        bed: room.bedConfiguration,
+      },
+    })),
+  };
+}
+
+/**
+ * ItemList of authentic property photographs as ImageObject entries.
+ */
+export function getGalleryImageObjectsSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${business.domain}/gallery#image-list`,
+    name: `${business.name} Property & Room Photographs`,
+    numberOfItems: galleryItems.length,
+    itemListElement: galleryItems.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "ImageObject",
+        name: item.caption,
+        description: item.alt,
+        contentUrl: `${business.domain}${item.src}`,
+        width: item.width,
+        height: item.height,
+        representativeOfPage: idx === 0,
+      },
+    })),
+  };
+}
+
+/**
+ * ItemList linking all published Tirumala travel & pilgrimage guides on /blog.
+ */
+export function getBlogCollectionSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${business.domain}/blog#articles-list`,
+    name: `Tirumala Travel Guides & Articles | ${business.name}`,
+    numberOfItems: blogPosts.length,
+    itemListElement: blogPosts.map((post, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: `${business.domain}/blog/${post.slug}`,
+      name: post.title,
+    })),
+  };
+}
+
+function estimateWordCount(post: BlogPost): number {
+  const chunks: string[] = [post.title, post.excerpt];
+  for (const section of post.sections) {
+    chunks.push(section.heading, ...section.paragraphs);
+    if (section.bullets) chunks.push(...section.bullets);
+  }
+  return chunks.join(" ").trim().split(/\s+/).filter(Boolean).length;
+}
+
 export function getBlogPostingSchema(post: BlogPost) {
   const url = `${business.domain}/blog/${post.slug}`;
+  const keywords = getPageKeywords(`/blog/${post.slug}`);
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -136,7 +239,14 @@ export function getBlogPostingSchema(post: BlogPost) {
     },
     headline: post.title,
     description: post.excerpt,
-    image: [`${business.domain}${post.image}`],
+    articleSection: post.badgeLabel,
+    ...(keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
+    wordCount: estimateWordCount(post),
+    image: {
+      "@type": "ImageObject",
+      url: `${business.domain}${post.image}`,
+      caption: post.imageAlt,
+    },
     datePublished: post.publishedISO,
     dateModified: post.updatedISO,
     author: {
@@ -147,5 +257,20 @@ export function getBlogPostingSchema(post: BlogPost) {
       "@id": `${business.domain}/#organization`,
     },
     inLanguage: "en-IN",
+  };
+}
+
+export function getFAQPageSchema(items: FAQItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }

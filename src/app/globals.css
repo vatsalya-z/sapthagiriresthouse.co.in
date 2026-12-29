@@ -83,3 +83,67 @@
     padding-inline: 2.5rem;
   }
 }
+
+/* Pure-CSS subtle Border Beam animation for selected hospitality cards */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes border-beam-rotate {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 20;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 265deg,
+    rgba(41, 71, 53, 0.45) 305deg,
+    rgba(173, 137, 80, 0.85) 340deg,
+    rgba(173, 137, 80, 0.2) 356deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: border-beam-rotate 8s linear infinite;
+  opacity: 0.72;
+  transition: opacity 250ms ease;
+}
+
+.group:hover > .border-beam-ring,
+.border-beam-ring-strong {
+  opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-ring {
+    animation: none;
+    background: none;
+    opacity: 0;
+  }
+}
+
+/* 3D perspective & compositing utilities for Framer Motion */
+.perspective-1100 {
+  perspective: 1100px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}

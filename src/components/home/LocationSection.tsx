@@ -1,8 +1,9 @@
 import Image from "next/image";
-import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
+import { FiArrowRight, FiExternalLink, FiMapPin } from "react-icons/fi";
 import { business } from "@/data/business";
 import { LinkButton } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollDepth3D } from "@/components/ui/ScrollDepth3D";
 
 export function LocationSection() {
   return (
@@ -12,15 +13,19 @@ export function LocationSection() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Authentic Tirumala temple night photograph */}
-        <div className="relative min-h-[240px] sm:min-h-[300px] lg:col-span-6 lg:min-h-[380px]">
-          <Image
-            src="/images/tirumala/tirumala-temple-night.jpg"
-            alt="Illuminated Sri Venkateswara Swamy Temple gopuram in Tirumala at night"
-            fill
-            quality={90}
-            sizes="(max-width: 1023px) 100vw, 50vw"
-            className="object-cover object-[center_78%]"
-          />
+        <div className="relative min-h-[240px] overflow-hidden sm:min-h-[300px] lg:col-span-6 lg:min-h-[380px]">
+          <ScrollDepth3D variant="photo" className="absolute inset-0">
+            <div className="relative h-full w-full">
+              <Image
+                src="/images/tirumala/tirumala-temple-night.jpg"
+                alt="Illuminated Sri Venkateswara Swamy Temple gopuram in Tirumala at night"
+                fill
+                quality={90}
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                className="object-cover object-[center_78%]"
+              />
+            </div>
+          </ScrollDepth3D>
           {/* Subtle fade blending photo smoothly into the forest green content column on desktop */}
           <div
             className="pointer-events-none hidden lg:block lg:absolute lg:inset-0"
@@ -56,7 +61,7 @@ export function LocationSection() {
             </p>
 
             <div className="mt-5 flex items-start gap-2.5 border-l-2 border-gold pl-4 font-sans text-sm text-ivory/90">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+              <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
               <span>{business.address.full}</span>
             </div>
 
@@ -68,7 +73,7 @@ export function LocationSection() {
                 size="md"
               >
                 <span>Get Directions</span>
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <FiExternalLink className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
               <LinkButton
                 href="/contact"
@@ -77,7 +82,7 @@ export function LocationSection() {
                 className="border-ivory/35 bg-transparent text-ivory hover:border-ivory hover:bg-ivory/10 hover:text-ivory"
               >
                 <span>Contact Details</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <FiArrowRight className="h-4 w-4" aria-hidden="true" />
               </LinkButton>
             </div>
           </Reveal>

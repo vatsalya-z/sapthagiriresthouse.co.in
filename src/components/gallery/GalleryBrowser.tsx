@@ -3,17 +3,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { IconType } from "react-icons";
 import {
-  Armchair,
-  Bath,
-  BedDouble,
-  Building2,
-  ChevronLeft,
-  ChevronRight,
-  Expand,
-  Mountain,
-  X,
-} from "lucide-react";
+  FiChevronLeft,
+  FiChevronRight,
+  FiMaximize2,
+  FiX,
+} from "react-icons/fi";
+import {
+  MdOutlineApartment,
+  MdOutlineBathtub,
+  MdOutlineBed,
+  MdOutlineChair,
+  MdOutlineLandscape,
+} from "react-icons/md";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import { galleryItems } from "@/data/gallery";
 import { cn } from "@/lib/utils";
 import type { GalleryCategory, GalleryItem } from "@/types";
@@ -21,16 +26,16 @@ import type { GalleryCategory, GalleryItem } from "@/types";
 interface FilterDef {
   id: GalleryCategory;
   label: string;
-  icon: typeof BedDouble | null;
+  icon: IconType | null;
 }
 
 const filters: FilterDef[] = [
   { id: "All", label: "All Photos", icon: null },
-  { id: "Rooms", label: "Rooms", icon: BedDouble },
-  { id: "Property", label: "Property", icon: Building2 },
-  { id: "Bathrooms", label: "Bathrooms", icon: Bath },
-  { id: "Interiors", label: "Interiors", icon: Armchair },
-  { id: "Surroundings", label: "Surroundings", icon: Mountain },
+  { id: "Rooms", label: "Rooms", icon: MdOutlineBed },
+  { id: "Property", label: "Property", icon: MdOutlineApartment },
+  { id: "Bathrooms", label: "Bathrooms", icon: MdOutlineBathtub },
+  { id: "Interiors", label: "Interiors", icon: MdOutlineChair },
+  { id: "Surroundings", label: "Surroundings", icon: MdOutlineLandscape },
 ];
 
 const spanClassMap: Record<GalleryItem["gridSpan"], string> = {
@@ -98,6 +103,15 @@ export function GalleryBrowser() {
       className="bg-ivory pt-8 pb-12 sm:pt-10 sm:pb-14"
     >
       <div className="container-editorial">
+        <SectionHeading
+          eyebrow="Browse Spaces"
+          title="Explore Our Property Photographs"
+          description="Filter real photographs of rooms, property exterior, bathrooms, interiors, and surroundings in Tirumala."
+          align="center"
+          showHairlines
+          className="mb-8"
+        />
+
         {/* Category Filter Pills */}
         <div
           role="group"
@@ -123,11 +137,7 @@ export function GalleryBrowser() {
               >
                 {Icon && (
                   <Icon
-                    className={cn(
-                      "h-4 w-4 shrink-0",
-                      isActive ? "text-gold" : "text-gold"
-                    )}
-                    strokeWidth={1.7}
+                    className="h-4 w-4 shrink-0 text-gold"
                     aria-hidden="true"
                   />
                 )}
@@ -156,8 +166,15 @@ export function GalleryBrowser() {
               : "aspect-[4/3]";
 
             return (
-              <motion.button
+              <TiltCard3D
                 key={`${activeCategory}-${item.id}`}
+                maxTilt={5.5}
+                className={cn(
+                  isEditorialAll && spanClassMap[item.gridSpan],
+                  isEditorialAll && idx === 0 && "col-span-2 lg:col-span-4"
+                )}
+              >
+              <motion.button
                 type="button"
                 layout={!prefersReducedMotion}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
@@ -170,8 +187,6 @@ export function GalleryBrowser() {
                 aria-label={`Open full view: ${item.caption}`}
                 className={cn(
                   "group relative block w-full overflow-hidden rounded-xl border border-border/80 bg-beige text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
-                  isEditorialAll && spanClassMap[item.gridSpan],
-                  isEditorialAll && idx === 0 && "col-span-2 lg:col-span-4",
                   heightClass
                 )}
               >
@@ -206,10 +221,11 @@ export function GalleryBrowser() {
                     {item.caption}
                   </span>
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ivory/90 text-ink">
-                    <Expand className="h-3.5 w-3.5" />
+                    <FiMaximize2 className="h-3.5 w-3.5" />
                   </span>
                 </div>
               </motion.button>
+              </TiltCard3D>
             );
           })}
         </div>
@@ -230,7 +246,7 @@ export function GalleryBrowser() {
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               onClick={handleClose}
-              className="absolute inset-0 bg-ink/88 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-ink/90"
               aria-hidden="true"
             />
 
@@ -277,7 +293,7 @@ export function GalleryBrowser() {
                   aria-label="Close photograph viewer"
                   className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink/80 text-ivory transition-colors hover:bg-forest"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <FiX className="h-5 w-5" aria-hidden="true" />
                 </button>
                 {visibleItems.length > 1 && (
                   <>
@@ -287,7 +303,7 @@ export function GalleryBrowser() {
                       aria-label="Previous photograph"
                       className="absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ink/80 text-ivory transition-colors hover:bg-forest"
                     >
-                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                      <FiChevronLeft className="h-5 w-5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
@@ -295,7 +311,7 @@ export function GalleryBrowser() {
                       aria-label="Next photograph"
                       className="absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ink/80 text-ivory transition-colors hover:bg-forest"
                     >
-                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                      <FiChevronRight className="h-5 w-5" aria-hidden="true" />
                     </button>
                   </>
                 )}

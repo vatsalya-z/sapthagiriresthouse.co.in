@@ -4,18 +4,19 @@ import { useMemo, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
-  BedDouble,
-  BookOpen,
-  Calendar,
-  Clock,
-  Info,
-  Landmark,
-  Mail,
-  MapPin,
-  Search,
-  X,
-} from "lucide-react";
+  FiArrowRight,
+  FiBookOpen,
+  FiCalendar,
+  FiClock,
+  FiInfo,
+  FiMail,
+  FiMapPin,
+  FiSearch,
+  FiX,
+} from "react-icons/fi";
+import { MdOutlineBed, MdOutlineAccountBalance } from "react-icons/md";
+import { BorderBeam } from "@/components/ui/BorderBeam";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import {
   blogPosts,
   blogSidebarCategories,
@@ -29,18 +30,21 @@ import { cn } from "@/lib/utils";
 import type { BlogSidebarCategory, BlogTabCategory } from "@/types";
 
 const sidebarIconMap = {
-  book: BookOpen,
-  landmark: Landmark,
-  bed: BedDouble,
-  "map-pin": MapPin,
-  info: Info,
+  book: FiBookOpen,
+  landmark: MdOutlineAccountBalance,
+  bed: MdOutlineBed,
+  "map-pin": FiMapPin,
+  info: FiInfo,
 };
+
+const INITIAL_VISIBLE_POSTS = 3;
 
 export function BlogDirectory() {
   const [activeTab, setActiveTab] = useState<BlogTabCategory>("All Articles");
   const [activeSidebarCategory, setActiveSidebarCategory] =
     useState<BlogSidebarCategory | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_POSTS);
   const [email, setEmail] = useState("");
   const [subscribeStatus, setSubscribeStatus] = useState<
     "idle" | "error" | "info"
@@ -61,7 +65,14 @@ export function BlogDirectory() {
           return false;
         }
       } else if (activeTab !== "All Articles") {
-        if (post.tabCategory !== activeTab) {
+        if (activeTab === "Accommodation") {
+          if (
+            post.tabCategory !== "Accommodation" &&
+            !post.sidebarCategories.includes("Accommodation Guide")
+          ) {
+            return false;
+          }
+        } else if (post.tabCategory !== activeTab) {
           return false;
         }
       }
@@ -76,9 +87,19 @@ export function BlogDirectory() {
     });
   }, [activeTab, activeSidebarCategory, searchQuery, isFiltered]);
 
+  const displayedPosts = isFiltered
+    ? filteredPosts
+    : filteredPosts.slice(0, visibleCount);
+  const hasMorePosts = !isFiltered && filteredPosts.length > visibleCount;
+  const canShowLess =
+    !isFiltered &&
+    filteredPosts.length > INITIAL_VISIBLE_POSTS &&
+    visibleCount >= filteredPosts.length;
+
   const handleTabClick = (tab: BlogTabCategory) => {
     setActiveTab(tab);
     setActiveSidebarCategory(null);
+    setVisibleCount(INITIAL_VISIBLE_POSTS);
   };
 
   const handleSidebarClick = (cat: BlogSidebarCategory) => {
@@ -89,12 +110,14 @@ export function BlogDirectory() {
       setActiveSidebarCategory(cat);
       setActiveTab("All Articles");
     }
+    setVisibleCount(INITIAL_VISIBLE_POSTS);
   };
 
   const clearAllFilters = () => {
     setActiveTab("All Articles");
     setActiveSidebarCategory(null);
     setSearchQuery("");
+    setVisibleCount(INITIAL_VISIBLE_POSTS);
   };
 
   const handleSubscribe = (e: FormEvent) => {
@@ -116,7 +139,9 @@ export function BlogDirectory() {
           <div className="lg:col-span-8 xl:col-span-9">
             {/* Featured Article Horizontal Card (shown in default unfiltered state) */}
             {!isFiltered && (
-              <article className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_6px_24px_rgba(37,39,32,0.05)] md:grid-cols-12">
+              <TiltCard3D maxTilt={3}>
+              <article className="group relative grid grid-cols-1 overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_6px_24px_rgba(37,39,32,0.05)] md:grid-cols-12">
+                <BorderBeam />
                 <Link
                   href={`/blog/${featuredBlogPost.slug}`}
                   className="relative aspect-[16/10] w-full overflow-hidden bg-beige md:col-span-7 md:aspect-auto md:min-h-[290px]"
@@ -152,11 +177,11 @@ export function BlogDirectory() {
 
                   <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-sans text-[0.76rem] text-muted">
                     <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                      <FiCalendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                       <span>{featuredBlogPost.publishedDate}</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                      <FiClock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                       <span>{featuredBlogPost.readTime}</span>
                     </span>
                   </div>
@@ -167,11 +192,12 @@ export function BlogDirectory() {
                       className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full bg-forest px-5 py-2 font-sans text-[0.85rem] font-medium text-ivory transition-colors hover:bg-deep-green"
                     >
                       <span>Read Full Guide</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <FiArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
               </article>
+              </TiltCard3D>
             )}
 
             {/* Category Tabs Bar */}
@@ -195,7 +221,7 @@ export function BlogDirectory() {
                     aria-selected={isActive}
                     onClick={() => handleTabClick(tab)}
                     className={cn(
-                      "relative pb-3 font-sans text-[0.88rem] transition-colors whitespace-nowrap",
+                      "relative min-h-[44px] pb-3 pt-2 font-sans text-[0.88rem] transition-colors whitespace-nowrap",
                       isActive
                         ? "font-semibold text-ink"
                         : "font-medium text-muted hover:text-forest"
@@ -239,67 +265,102 @@ export function BlogDirectory() {
             )}
 
             {/* Articles Grid */}
-            {filteredPosts.length > 0 ? (
-              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                {filteredPosts.map((post) => (
-                  <article
-                    key={post.slug}
-                    className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[0_3px_14px_rgba(37,39,32,0.03)] transition-colors duration-200 hover:border-gold/75"
-                  >
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="relative aspect-[16/10] w-full overflow-hidden bg-beige"
-                      aria-label={`Read article: ${post.title}`}
+            {displayedPosts.length > 0 ? (
+              <>
+                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                  {displayedPosts.map((post) => (
+                    <TiltCard3D key={post.slug} className="h-full" maxTilt={5}>
+                    <article
+                      className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-[0_3px_14px_rgba(37,39,32,0.03)] transition-colors duration-200 hover:border-gold/75"
                     >
-                      <Image
-                        src={post.image}
-                        alt={post.imageAlt}
-                        fill
-                        quality={90}
-                        sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 24vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                      />
-                      <span className="absolute top-2.5 left-2.5 rounded-full bg-ivory/94 px-2.5 py-0.5 font-sans text-[0.7rem] font-semibold text-ink shadow-xs">
-                        {post.badgeLabel}
-                      </span>
-                    </Link>
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="relative aspect-[16/10] w-full overflow-hidden bg-beige"
+                        aria-label={`Read article: ${post.title}`}
+                      >
+                        <Image
+                          src={post.image}
+                          alt={post.imageAlt}
+                          fill
+                          quality={90}
+                          sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 24vw"
+                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        />
+                        <span className="absolute top-2.5 left-2.5 rounded-full bg-ivory/94 px-2.5 py-0.5 font-sans text-[0.7rem] font-semibold text-ink shadow-xs">
+                          {post.badgeLabel}
+                        </span>
+                      </Link>
 
-                    <div className="flex flex-1 flex-col p-4 sm:p-5">
-                      <h3 className="font-serif text-[1.3rem] font-semibold leading-[1.2] text-ink">
-                        <Link
-                          href={`/blog/${post.slug}`}
-                          className="transition-colors hover:text-forest"
-                        >
-                          {post.title}
-                        </Link>
-                      </h3>
+                      <div className="flex flex-1 flex-col p-4 sm:p-5">
+                        <h3 className="font-serif text-[1.3rem] font-semibold leading-[1.2] text-ink">
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            className="transition-colors hover:text-forest"
+                          >
+                            {post.title}
+                          </Link>
+                        </h3>
 
-                      <p className="mt-2.5 line-clamp-3 font-sans text-[0.83rem] leading-[1.6] text-muted">
-                        {post.excerpt}
-                      </p>
+                        <p className="mt-2.5 line-clamp-3 font-sans text-[0.83rem] leading-[1.6] text-muted">
+                          {post.excerpt}
+                        </p>
 
-                      <div className="mt-auto pt-4">
-                        <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-3.5 font-sans text-[0.74rem] text-muted">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Calendar
-                              className="h-3.5 w-3.5 text-gold"
+                        <div className="mt-auto pt-4">
+                          <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-3.5 font-sans text-[0.74rem] text-muted">
+                            <span className="inline-flex items-center gap-1.5">
+                              <FiCalendar
+                                className="h-3.5 w-3.5 text-gold"
+                                aria-hidden="true"
+                              />
+                              <span>{post.publishedDate}</span>
+                            </span>
+                            <span className="inline-flex items-center gap-1.5">
+                              <FiClock
+                                className="h-3.5 w-3.5 text-gold"
+                                aria-hidden="true"
+                              />
+                              <span>{post.readTime}</span>
+                            </span>
+                          </div>
+                          <Link
+                            href={`/blog/${post.slug}`}
+                            className="mt-3 inline-flex min-h-[38px] items-center gap-1.5 font-sans text-[0.82rem] font-semibold text-forest transition-colors hover:text-deep-green"
+                          >
+                            <span>Read More</span>
+                            <FiArrowRight
+                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                               aria-hidden="true"
                             />
-                            <span>{post.publishedDate}</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <Clock
-                              className="h-3.5 w-3.5 text-gold"
-                              aria-hidden="true"
-                            />
-                            <span>{post.readTime}</span>
-                          </span>
+                          </Link>
                         </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                    </article>
+                    </TiltCard3D>
+                  ))}
+                </div>
+
+                {(hasMorePosts || canShowLess) && (
+                  <div className="mt-8 text-center">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setVisibleCount(
+                          hasMorePosts
+                            ? filteredPosts.length
+                            : INITIAL_VISIBLE_POSTS
+                        )
+                      }
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-forest/35 bg-surface px-7 py-2.5 font-sans text-[0.88rem] font-semibold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-ivory"
+                    >
+                      <span>
+                        {hasMorePosts
+                          ? `Load More Articles (${filteredPosts.length - visibleCount} more)`
+                          : "Show Less Articles"}
+                      </span>
+                    </button>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="mt-8 rounded-xl border border-border bg-surface p-10 text-center">
                 <p className="font-serif text-2xl font-semibold text-ink">
@@ -329,7 +390,7 @@ export function BlogDirectory() {
               <label htmlFor="blog-search-input" className="sr-only">
                 Search blog articles
               </label>
-              <Search
+              <FiSearch
                 className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted"
                 aria-hidden="true"
               />
@@ -348,7 +409,7 @@ export function BlogDirectory() {
                   aria-label="Clear search"
                   className="absolute top-1/2 right-3 -translate-y-1/2 text-muted hover:text-ink"
                 >
-                  <X className="h-4 w-4" />
+                  <FiX className="h-4 w-4" />
                 </button>
               )}
             </div>
@@ -381,7 +442,6 @@ export function BlogDirectory() {
                         <span className="inline-flex items-center gap-2.5">
                           <Icon
                             className="h-4 w-4 shrink-0 text-gold"
-                            strokeWidth={1.7}
                             aria-hidden="true"
                           />
                           <span>{cat.label}</span>
@@ -465,7 +525,7 @@ export function BlogDirectory() {
                     <label htmlFor="newsletter-email" className="sr-only">
                       Email address
                     </label>
-                    <Mail
+                    <FiMail
                       className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                       aria-hidden="true"
                     />

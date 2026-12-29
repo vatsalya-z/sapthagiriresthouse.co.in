@@ -1,20 +1,14 @@
-import {
-  BedDouble,
-  Building2,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { FiMapPin, FiShield, FiStar, FiUsers } from "react-icons/fi";
+import { MdOutlineBed, MdOutlineApartment } from "react-icons/md";
 import { Reveal } from "@/components/ui/Reveal";
 
 const facilities = [
-  { icon: BedDouble, line1: "Clean & Hygienic", line2: "Rooms" },
-  { icon: Sparkles, line1: "Well-Maintained", line2: "Facilities" },
-  { icon: Users, line1: "Suitable for", line2: "Groups" },
-  { icon: MapPin, line1: "Peaceful", line2: "Location" },
-  { icon: Building2, line1: "Spacious", line2: "Accommodation" },
-  { icon: ShieldCheck, line1: "Safe &", line2: "Secure Premises" },
+  { icon: MdOutlineBed, line1: "Clean & Hygienic", line2: "Rooms" },
+  { icon: FiStar, line1: "Well-Maintained", line2: "Facilities" },
+  { icon: FiUsers, line1: "Suitable for", line2: "Groups" },
+  { icon: FiMapPin, line1: "Peaceful", line2: "Location" },
+  { icon: MdOutlineApartment, line1: "Spacious", line2: "Accommodation" },
+  { icon: FiShield, line1: "Safe &", line2: "Secure Premises" },
 ];
 
 export function RoomsFacilities() {
@@ -58,7 +52,6 @@ export function RoomsFacilities() {
                 <div className="flex flex-col items-center px-3 py-5 text-center lg:py-2">
                   <Icon
                     className="h-7 w-7 text-gold"
-                    strokeWidth={1.65}
                     aria-hidden="true"
                   />
                   <p className="mt-3 font-sans text-[0.83rem] font-semibold leading-snug text-ink">

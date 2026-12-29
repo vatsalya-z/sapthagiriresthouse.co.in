@@ -2,10 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import {
+  FiArrowRight,
+  FiChevronLeft,
+  FiChevronRight,
+  FiMaximize2,
+  FiX,
+} from "react-icons/fi";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { homepageGalleryItems as galleryItems } from "@/data/gallery";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { LinkButton } from "@/components/ui/Button";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function GalleryPreview() {
@@ -50,65 +58,58 @@ export function GalleryPreview() {
       className="border-t border-border/80 bg-beige py-16 sm:py-20 lg:py-24"
     >
       <div className="container-editorial">
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <div className="mb-3 inline-flex items-center gap-3">
-              <span className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-gold">
-                Real Photographs
-              </span>
-              <span className="h-px w-7 bg-gold/70" aria-hidden="true" />
-            </div>
-            <h2
-              id="gallery-preview-heading"
-              className="font-serif text-[clamp(2rem,3.4vw,2.65rem)] font-semibold leading-[1.12] text-ink"
-            >
-              Our Gallery
-            </h2>
-            <p className="mt-3 max-w-sm font-sans text-[0.95rem] leading-[1.68] text-muted">
-              Take a look at our rooms, facilities and property through real
-              photographs.
-            </p>
-            <div className="mt-6">
-              <LinkButton href="/gallery" variant="outline" size="md">
-                <span>View Full Gallery</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </LinkButton>
-            </div>
-          </Reveal>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Real Photographs"
+            title="Our Gallery"
+            titleId="gallery-preview-heading"
+            description="Take a look at our rooms, facilities and property through real photographs."
+            align="center"
+            showHairlines
+          />
+        </Reveal>
 
-          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-4 lg:col-span-8">
-            {galleryItems.map((item, index) => (
-              <Reveal key={item.id} delay={index * 0.05}>
-                <button
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  className="group relative block aspect-[4/3] w-full overflow-hidden rounded-lg border border-border bg-ivory text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-                  aria-label={`View larger photograph: ${item.caption}`}
+        <div className="mt-12 grid grid-cols-2 gap-3.5 sm:grid-cols-3 sm:gap-5">
+          {galleryItems.map((item, index) => (
+            <Reveal key={item.id} delay={index * 0.05}>
+              <TiltCard3D maxTilt={6}>
+              <button
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-border bg-ivory text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                aria-label={`View larger photograph: ${item.caption}`}
+              >
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  quality={90}
+                  sizes="(max-width: 639px) 50vw, 33vw"
+                  className={
+                    item.objectPosition
+                      ? `object-cover ${item.objectPosition} transition-transform duration-500 ease-out group-hover:scale-105`
+                      : "object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  }
+                />
+                <div className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/25" />
+                <span
+                  className="absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-ivory/90 text-ink opacity-0 shadow-xs transition-opacity duration-200 group-hover:opacity-100"
+                  aria-hidden="true"
                 >
-                  <Image
-                    src={item.src}
-                    alt={item.alt}
-                    fill
-                    quality={90}
-                    sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 24vw"
-                    className={
-                      item.objectPosition
-                        ? `object-cover ${item.objectPosition} transition-transform duration-500 ease-out group-hover:scale-105`
-                        : "object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    }
-                  />
-                  <div className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/25" />
-                  <span
-                    className="absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-ivory/90 text-ink opacity-0 shadow-xs transition-opacity duration-200 group-hover:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <Expand className="h-3.5 w-3.5" />
-                  </span>
-                </button>
-              </Reveal>
-            ))}
-          </div>
+                  <FiMaximize2 className="h-3.5 w-3.5" />
+                </span>
+              </button>
+              </TiltCard3D>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal delay={0.12} className="mt-10 text-center">
+          <LinkButton href="/gallery" variant="outline" size="lg">
+            <span>View Full Gallery</span>
+            <FiArrowRight className="h-4 w-4" aria-hidden="true" />
+          </LinkButton>
+        </Reveal>
       </div>
 
       {/* Accessible Lightbox Modal */}
@@ -126,7 +127,7 @@ export function GalleryPreview() {
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               onClick={handleClose}
-              className="absolute inset-0 bg-ink/85 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-ink/88"
               aria-hidden="true"
             />
 
@@ -152,7 +153,7 @@ export function GalleryPreview() {
                   aria-label="Close photograph viewer"
                   className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink/70 text-ivory transition-colors hover:bg-forest"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <FiX className="h-5 w-5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -160,7 +161,7 @@ export function GalleryPreview() {
                   aria-label="Previous photograph"
                   className="absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ink/70 text-ivory transition-colors hover:bg-forest"
                 >
-                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                  <FiChevronLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -168,7 +169,7 @@ export function GalleryPreview() {
                   aria-label="Next photograph"
                   className="absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ink/70 text-ivory transition-colors hover:bg-forest"
                 >
-                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                  <FiChevronRight className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
               <div className="flex items-center justify-between gap-4 border-t border-ivory/10 bg-ink px-5 py-3.5 text-ivory">

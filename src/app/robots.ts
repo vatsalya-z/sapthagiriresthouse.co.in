@@ -3,10 +3,13 @@ import { business } from "@/data/business";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+    ],
     sitemap: `${business.domain}/sitemap.xml`,
     host: business.domain,
   };

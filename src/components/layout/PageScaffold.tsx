@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, ChevronRight, MessageCircle } from "lucide-react";
+import { FiArrowLeft, FiChevronRight } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { LinkButton } from "@/components/ui/Button";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -32,7 +33,7 @@ export function PageScaffold({
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5" />
+                <FiChevronRight className="h-3.5 w-3.5" />
               </li>
               <li aria-current="page" className="font-medium text-ink">
                 {breadcrumbLabel}
@@ -63,11 +64,11 @@ export function PageScaffold({
 
           <div className="mt-12 flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
             <LinkButton href="/" variant="outline" size="md">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Homepage</span>
             </LinkButton>
             <LinkButton href={whatsappUrl} external variant="whatsapp" size="md">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
               <span>Enquire on WhatsApp</span>
             </LinkButton>
           </div>

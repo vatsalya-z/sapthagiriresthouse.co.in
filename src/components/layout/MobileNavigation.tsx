@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { X, MessageCircle, MapPin } from "lucide-react";
+import { FiMapPin, FiX } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LinkButton } from "@/components/ui/Button";
 import { primaryNavigation } from "@/data/navigation";
@@ -81,7 +82,7 @@ export function MobileNavigation({
                 aria-label="Close navigation menu"
                 className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-ink transition-colors hover:border-forest hover:text-forest"
               >
-                <X className="h-5 w-5" aria-hidden="true" />
+                <FiX className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
@@ -125,7 +126,7 @@ export function MobileNavigation({
 
             <div className="border-t border-border bg-beige/60 px-5 py-5">
               <p className="mb-3 flex items-start gap-2 text-xs leading-relaxed text-muted">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                 <span>{business.address.full}</span>
               </p>
               <p className="mb-4 text-xs font-medium text-ink/80">
@@ -139,7 +140,7 @@ export function MobileNavigation({
                 className="w-full"
                 onClick={onClose}
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                 <span>Enquire on WhatsApp</span>
               </LinkButton>
             </div>

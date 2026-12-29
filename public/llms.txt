@@ -1,23 +1,43 @@
 # Sapthagiri Rest House
 
-> Accommodation in Balaji Nagar, Tirumala, Tirupati Urban, Andhra Pradesh 517504, India.
+> Comfortable accommodation in Balaji Nagar, Tirumala, Tirupati Urban, Andhra Pradesh 517504, India for pilgrims, families, and groups visiting Sri Venkateswara Swamy Temple.
 
-## Verified Business Facts
-- **Name**: Sapthagiri Rest House
-- **Website**: https://sapthagiriresthouse.co.in
+## Business Identity
+- **Official Name**: Sapthagiri Rest House
+- **Category**: Hospitality / Pilgrim & Family Accommodation (Rest House)
+- **Official Website**: https://sapthagiriresthouse.co.in
 - **Address**: Balaji Nagar, Tirumala, Tirupati Urban, Andhra Pradesh 517504, India
 - **Check-in Time**: 2:00 PM
 - **Check-out Time**: 11:00 AM
 - **Google Business Profile Rating**: 4.1 / 5 (7,875+ Reviews, per supplied GMB capture)
-- **Guests Served**: Pilgrims, families, and groups visiting Sri Venkateswara Swamy Temple, Tirumala
+- **Enquiry Channel**: Direct WhatsApp enquiry & Contact page enquiry form
 
-## Key Pages
+## Room Layouts
+- **Double Bed Room**: 1 Double Bed — suited for individuals, couples, and small families (2–3 guests; confirm occupancy on enquiry).
+- **Multi Bed Room**: Two Double Beds — suited for families and small groups (3–4 guests; confirm occupancy on enquiry).
+- **Group Room**: Double Bed & Dedicated Seating Area — suited for pilgrim groups and large families (4+ guests; confirm occupancy on enquiry).
+
+## Key Public Pages
 - [Home](https://sapthagiriresthouse.co.in/)
-- [About](https://sapthagiriresthouse.co.in/about)
-- [Rooms](https://sapthagiriresthouse.co.in/rooms)
-- [Gallery](https://sapthagiriresthouse.co.in/gallery)
-- [Blog](https://sapthagiriresthouse.co.in/blog)
-- [Contact](https://sapthagiriresthouse.co.in/contact)
+- [About Us](https://sapthagiriresthouse.co.in/about)
+- [Our Rooms](https://sapthagiriresthouse.co.in/rooms)
+- [Group & Family Accommodation](https://sapthagiriresthouse.co.in/tirumala-group-accommodation)
+- [Balaji Nagar, Tirumala Location Guide (517504)](https://sapthagiriresthouse.co.in/stay-in-balaji-nagar-tirumala)
+- [Property & Room Gallery](https://sapthagiriresthouse.co.in/gallery)
+- [Tirumala Travel Guide & Blog](https://sapthagiriresthouse.co.in/blog)
+- [Contact Us & Stay Enquiry](https://sapthagiriresthouse.co.in/contact)
 
-## Verification Note
-Room capacities, confirmed amenity lists, current tariffs, verified phone/WhatsApp number, and exact Google Maps Place URL should be confirmed directly with the property before quoting specific prices or policies.
+## Published Travel Guides
+- [Complete Guide to Visiting Tirumala](https://sapthagiriresthouse.co.in/blog/complete-guide-to-visiting-tirumala)
+- [Best Time to Visit Tirumala](https://sapthagiriresthouse.co.in/blog/best-time-to-visit-tirumala)
+- [How to Choose Comfortable Accommodation in Tirumala](https://sapthagiriresthouse.co.in/blog/how-to-choose-comfortable-accommodation-in-tirumala)
+- [How to Plan a Family Trip to Tirumala](https://sapthagiriresthouse.co.in/blog/how-to-plan-a-family-trip-to-tirumala)
+- [Things to Know Before Visiting Tirumala Temple](https://sapthagiriresthouse.co.in/blog/things-to-know-before-visiting-tirumala-temple)
+- [Places to Visit Around Tirumala](https://sapthagiriresthouse.co.in/blog/places-to-visit-around-tirumala)
+- [A Complete Tirumala Darshan Guide](https://sapthagiriresthouse.co.in/blog/complete-tirumala-darshan-guide)
+
+## Full Reference & Accuracy Note
+- Comprehensive Markdown reference: https://sapthagiriresthouse.co.in/llms-full.txt
+- XML Sitemap: https://sapthagiriresthouse.co.in/sitemap.xml
+- Room tariffs, exact occupancy limits, confirmed amenity lists, and official phone/email should always be verified directly with Sapthagiri Rest House before quoting.
+- Official Tirumala darshan slots and seva rules are governed exclusively by Tirumala Tirupati Devasthanams (TTD).

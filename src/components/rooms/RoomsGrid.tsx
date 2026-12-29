@@ -2,19 +2,23 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
-  ArrowRight,
-  BedDouble,
-  Check,
-  Clock,
-  MessageCircle,
-  User,
-  X,
-} from "lucide-react";
+  FiArrowRight,
+  FiCheck,
+  FiClock,
+  FiUser,
+  FiX,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { MdOutlineBed } from "react-icons/md";
+import { BorderBeam } from "@/components/ui/BorderBeam";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import { rooms } from "@/data/rooms";
 import { business } from "@/data/business";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 import { Reveal } from "@/components/ui/Reveal";
 import type { RoomCategory } from "@/types";
 
@@ -64,19 +68,24 @@ export function RoomsGrid() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-7">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {rooms.map((room, index) => {
             const roomWhatsappUrl = buildWhatsAppUrl({ roomName: room.name });
 
             return (
               <Reveal key={room.id} delay={index * 0.08} className="h-full">
+                <TiltCard3D className="h-full" maxTilt={5}>
                 <article
                   id={room.slug}
-                  className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_6px_24px_rgba(37,39,32,0.05)] transition-colors duration-200 hover:border-gold/70"
+                  className="group relative flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_6px_24px_rgba(37,39,32,0.05)] transition-colors duration-200 hover:border-gold/70"
                 >
+                  <BorderBeam delaySeconds={index * 2.2} />
                   <button
                     type="button"
-                    onClick={() => setSelectedRoom(room)}
+                    onClick={() => {
+                      trackEvent("room_details_open", { room_name: room.name });
+                      setSelectedRoom(room);
+                    }}
                     className="relative aspect-[16/10] w-full overflow-hidden bg-beige text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                     aria-label={`Inspect details for ${room.name}`}
                   >
@@ -97,31 +106,32 @@ export function RoomsGrid() {
 
                     <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-[0.83rem] text-ink/85">
                       <span className="inline-flex items-center gap-1.5">
-                        <User
+                        <FiUser
                           className="h-4 w-4 shrink-0 text-gold"
-                          strokeWidth={1.8}
                           aria-hidden="true"
                         />
                         <span>{room.guestRangeLabel}</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <BedDouble
+                        <MdOutlineBed
                           className="h-4 w-4 shrink-0 text-gold"
-                          strokeWidth={1.8}
                           aria-hidden="true"
                         />
                         <span>{room.shortBedLabel}</span>
                       </span>
                     </div>
 
-                    <div className="mt-auto grid grid-cols-2 gap-2.5 pt-5">
+                    <div className="mt-auto grid grid-cols-1 gap-2.5 pt-5 xl:grid-cols-2">
                       <button
                         type="button"
-                        onClick={() => setSelectedRoom(room)}
-                        className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-gold/60 bg-ivory/75 px-3 py-2 font-sans text-[0.82rem] font-medium text-ink transition-colors hover:border-forest hover:bg-ivory"
+                        onClick={() => {
+                          trackEvent("room_details_open", { room_name: room.name });
+                          setSelectedRoom(room);
+                        }}
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-gold/60 bg-ivory/75 px-3 py-2 font-sans text-[0.82rem] font-medium text-ink transition-colors hover:border-forest hover:bg-ivory"
                       >
                         <span>View Details</span>
-                        <ArrowRight
+                        <FiArrowRight
                           className="h-3.5 w-3.5 text-gold"
                           aria-hidden="true"
                         />
@@ -131,17 +141,48 @@ export function RoomsGrid() {
                         href={roomWhatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-forest px-3 py-2 font-sans text-[0.82rem] font-medium text-ivory transition-colors hover:bg-deep-green"
+                        onClick={() =>
+                          trackEvent("whatsapp_click", {
+                            source: "room_card",
+                            room_name: room.name,
+                          })
+                        }
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-forest px-3 py-2 font-sans text-[0.82rem] font-medium text-ivory transition-colors hover:bg-deep-green"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <FaWhatsapp className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Enquire Now</span>
                       </a>
                     </div>
                   </div>
                 </article>
+                </TiltCard3D>
               </Reveal>
             );
           })}
+        </div>
+
+        {/* Contextual internal links to Group & Location guides */}
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 rounded-xl border border-border bg-surface px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+          <p className="font-sans text-[0.86rem] text-muted">
+            Planning a stay for an extended family or pilgrim group, or checking
+            the exact Tirumala locality?
+          </p>
+          <div className="flex flex-wrap items-center gap-4 text-[0.84rem] font-semibold">
+            <Link
+              href="/tirumala-group-accommodation"
+              className="inline-flex min-h-[38px] items-center gap-1 text-forest transition-colors hover:text-deep-green"
+            >
+              <span>Group Stay Guide</span>
+              <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/stay-in-balaji-nagar-tirumala"
+              className="inline-flex min-h-[38px] items-center gap-1 text-forest transition-colors hover:text-deep-green"
+            >
+              <span>Balaji Nagar Guide</span>
+              <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -160,7 +201,7 @@ export function RoomsGrid() {
               exit={{ opacity: 0 }}
               transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
               onClick={closeModal}
-              className="absolute inset-0 bg-ink/70 backdrop-blur-[2px]"
+              className="absolute inset-0 bg-ink/75"
               aria-hidden="true"
             />
 
@@ -194,7 +235,7 @@ export function RoomsGrid() {
                   aria-label="Close room details"
                   className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink/75 text-ivory transition-colors hover:bg-forest"
                 >
-                  <X className="h-5 w-5" aria-hidden="true" />
+                  <FiX className="h-5 w-5" aria-hidden="true" />
                 </button>
               </div>
 
@@ -214,15 +255,15 @@ export function RoomsGrid() {
 
                 <div className="mt-4 grid grid-cols-1 gap-2.5 rounded-xl border border-border bg-surface p-3.5 text-sm sm:grid-cols-2">
                   <div className="flex items-center gap-2.5 text-ink">
-                    <User className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                    <FiUser className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                     <span>{selectedRoom.guestRangeLabel} (confirm on enquiry)</span>
                   </div>
                   <div className="flex items-center gap-2.5 text-ink">
-                    <BedDouble className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                    <MdOutlineBed className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                     <span>{selectedRoom.bedConfiguration}</span>
                   </div>
                   <div className="flex items-center gap-2.5 text-ink sm:col-span-2">
-                    <Clock className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                    <FiClock className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                     <span>
                       Check-in: {business.checkInTime} &nbsp;&middot;&nbsp;
                       Check-out: {business.checkOutTime}
@@ -236,7 +277,7 @@ export function RoomsGrid() {
                       key={item}
                       className="inline-flex items-center gap-1.5 rounded-full border border-border bg-beige/60 px-3 py-1 font-sans text-xs font-medium text-ink"
                     >
-                      <Check className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
+                      <FiCheck className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -259,9 +300,15 @@ export function RoomsGrid() {
                     href={buildWhatsAppUrl({ roomName: selectedRoom.name })}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("whatsapp_click", {
+                        source: "room_modal",
+                        room_name: selectedRoom.name,
+                      })
+                    }
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-forest px-6 py-2.5 font-sans text-sm font-medium text-ivory transition-colors hover:bg-deep-green"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                     <span>Enquire on WhatsApp</span>
                   </a>
                 </div>

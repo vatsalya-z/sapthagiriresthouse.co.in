@@ -84,6 +84,26 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        id: "cg-faq-1",
+        question: "What is the easiest way to reach Tirumala from Tirupati?",
+        answer:
+          "Frequent APSRTC buses and taxis travel up the uphill ghat road from Tirupati Town and Tirupati Main Railway Station to Tirumala. Pilgrims who prefer walking may use the Alipiri Mettu or Srivari Mettu stone footpaths.",
+      },
+      {
+        id: "cg-faq-2",
+        question: "Where should I verify current Tirumala darshan slots?",
+        answer:
+          "Always verify live darshan schedules, ticket quotas, and reporting rules directly on the official Tirumala Tirupati Devasthanams (TTD) website before planning your travel.",
+      },
+      {
+        id: "cg-faq-3",
+        question: "What are Sapthagiri Rest House check-in and check-out timings?",
+        answer:
+          "Standard check-in is 2:00 PM and check-out is 11:00 AM at Balaji Nagar, Tirumala (517504). Message us on WhatsApp ahead of arrival for room availability.",
+      },
+    ],
   },
   {
     slug: "best-time-to-visit-tirumala",
@@ -133,6 +153,20 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Mid-week days outside major holidays generally feel calmer than weekends and festival seasons such as Brahmotsavam or Vaikunta Ekadasi. Always confirm your darshan schedule and room availability before finalizing travel.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        id: "bt-faq-1",
+        question: "Which months offer the most comfortable weather in Tirumala?",
+        answer:
+          "October to February typically brings cooler hill breezes and comfortable daytime weather, making it well suited for families, elders, and footpath climbers.",
+      },
+      {
+        id: "bt-faq-2",
+        question: "Are weekdays generally calmer than weekends?",
+        answer:
+          "Yes. Outside major festivals and school holiday windows, mid-week visits usually experience lighter pilgrim footfall than weekends.",
       },
     ],
   },
@@ -189,6 +223,20 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        id: "acc-faq-1",
+        question: "What room layouts are offered at Sapthagiri Rest House?",
+        answer:
+          "Sapthagiri Rest House offers Double Bed Rooms, Multi Bed Rooms with two double beds, and spacious Group Rooms suited for families and visiting pilgrim groups.",
+      },
+      {
+        id: "acc-faq-2",
+        question: "Why should I check the 517504 postal code when booking in Balaji Nagar?",
+        answer:
+          "Confirming Tirumala, Andhra Pradesh 517504 ensures your stay and navigation pin are set in Tirumala rather than similarly named localities in downhill Tirupati.",
+      },
+    ],
   },
   {
     slug: "how-to-plan-a-family-trip-to-tirumala",
@@ -241,6 +289,20 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Because mobile phones are deposited prior to entering main temple queues, agree in advance on a clear landmark outside where family members will regroup after darshan.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        id: "fam-faq-1",
+        question: "How can families avoid rushed schedules during a Tirumala visit?",
+        answer:
+          "Leave buffer hours between uphill arrival, check-in, darshan reporting, and departure, especially when travelling with senior citizens or young children.",
+      },
+      {
+        id: "fam-faq-2",
+        question: "Can families stay together in one room at Sapthagiri Rest House?",
+        answer:
+          "Multi Bed Rooms and Group Rooms are designed with families and travelling groups in mind. Share your exact group size on WhatsApp to confirm current occupancy options.",
       },
     ],
   },
@@ -296,6 +358,20 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        id: "ttk-faq-1",
+        question: "What attire is recommended for Tirumala Temple darshan?",
+        answer:
+          "Traditional Indian attire — dhoti with upper cloth or kurta-pyjama for men, and saree, half-saree, or churidar with dupatta for women — is recommended and required for select darshan categories.",
+      },
+      {
+        id: "ttk-faq-2",
+        question: "Can I carry mobile phones into the temple queue complex?",
+        answer:
+          "No. Mobile phones, cameras, smartwatches, and large backpacks are restricted inside sanctum queue complexes, so leave them safely at your accommodation or official deposit counters.",
+      },
+    ],
   },
   {
     slug: "places-to-visit-around-tirumala",
@@ -342,6 +418,20 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Surrounded by forest paths, Japali Theertham is dedicated to Lord Hanuman. Wear comfortable walking footwear and carry water if you plan to visit multiple hill shrines in one afternoon.",
         ],
+      },
+    ],
+    faqs: [
+      {
+        id: "pl-faq-1",
+        question: "Which nearby places in Tirumala are easiest for families to visit?",
+        answer:
+          "Swami Pushkarini, Sri Varahaswami Temple, and the landscaped Silathoranam natural rock arch are straightforward stops suitable for families.",
+      },
+      {
+        id: "pl-faq-2",
+        question: "How can visitors travel to Akasa Ganga and Papavinasam?",
+        answer:
+          "Local state buses and shared transport operate from central Tirumala toward hill springs such as Akasa Ganga and Papavinasam.",
       },
     ],
   },
@@ -393,6 +483,20 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
+    faqs: [
+      {
+        id: "dg-faq-1",
+        question: "What documents are needed for Tirumala darshan?",
+        answer:
+          "Carry the exact original government-issued photo ID used when booking your darshan ticket or token, along with your printed or digital slot confirmation.",
+      },
+      {
+        id: "dg-faq-2",
+        question: "When should I enquire about accommodation for my darshan date?",
+        answer:
+          "Reach out to Sapthagiri Rest House via WhatsApp as soon as your darshan date is confirmed, especially for weekends, school holidays, and festival periods.",
+      },
+    ],
   },
 ];
 
@@ -410,5 +514,19 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
 }
 
 export function getRelatedBlogPosts(currentSlug: string, limit = 3): BlogPost[] {
-  return blogPosts.filter((p) => p.slug !== currentSlug).slice(0, limit);
+  const current = blogPosts.find((p) => p.slug === currentSlug);
+  const others = blogPosts.filter((p) => p.slug !== currentSlug);
+  if (!current) return others.slice(0, limit);
+
+  const scored = others.map((post, idx) => {
+    let score = 0;
+    if (post.tabCategory === current.tabCategory) score += 2;
+    for (const cat of post.sidebarCategories) {
+      if (current.sidebarCategories.includes(cat)) score += 1;
+    }
+    return { post, score, idx };
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  return scored.slice(0, limit).map((item) => item.post);
 }

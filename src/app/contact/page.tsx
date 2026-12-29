@@ -4,15 +4,23 @@ import { ContactEnquiryForm } from "@/components/contact/ContactEnquiryForm";
 import { ContactFAQ } from "@/components/contact/ContactFAQ";
 import { ContactBookingCTA } from "@/components/contact/ContactBookingCTA";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { RelatedPages } from "@/components/seo/RelatedPages";
+import { contactFaqs } from "@/data/faqs";
+import { getPageKeywords } from "@/data/seo/keywordMap";
 import { createPageMetadata } from "@/lib/seo";
-import { getBreadcrumbSchema, getWebPageSchema } from "@/lib/schema";
+import {
+  getBreadcrumbSchema,
+  getFAQPageSchema,
+  getWebPageSchema,
+} from "@/lib/schema";
 
 export const metadata = createPageMetadata({
   title: "Contact Us & Stay Enquiry",
   description:
     "Contact Sapthagiri Rest House in Balaji Nagar, Tirumala for room availability, check-in timings, Google Maps directions, and direct WhatsApp enquiries.",
   path: "/contact",
-  image: "/images/exterior/about-hero-banner.jpg",
+  image: "/images/exterior/sapthagiri-rest-house-exterior.jpg",
+  keywords: getPageKeywords("/contact"),
 });
 
 export default function ContactPage() {
@@ -25,11 +33,13 @@ export default function ContactPage() {
             description:
               "Address, check-in timings, Google Maps location, and stay enquiry form for Sapthagiri Rest House in Balaji Nagar, Tirumala.",
             path: "/contact",
+            pageType: "ContactPage",
           }),
           getBreadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Contact", path: "/contact" },
           ]),
+          getFAQPageSchema(contactFaqs),
         ]}
       />
       <ContactHero />
@@ -51,6 +61,7 @@ export default function ContactPage() {
       </section>
 
       <ContactFAQ />
+      <RelatedPages currentPath="/contact" />
       <ContactBookingCTA />
     </>
   );

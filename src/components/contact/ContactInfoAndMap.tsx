@@ -1,23 +1,25 @@
 import {
-  ArrowRight,
-  BedDouble,
-  Clock,
-  ExternalLink,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
+  FiArrowRight,
+  FiClock,
+  FiExternalLink,
+  FiMail,
+  FiMapPin,
+  FiPhone,
+  FiShield,
+  FiUsers,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
+import { MdOutlineBed } from "react-icons/md";
+import { BorderBeam } from "@/components/ui/BorderBeam";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import { business } from "@/data/business";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const quickItems = [
-  { icon: BedDouble, line1: "Comfortable", line2: "Accommodation" },
-  { icon: Users, line1: "Suitable for", line2: "Families & Groups" },
-  { icon: MapPin, line1: "Convenient", line2: "Tirumala Location" },
-  { icon: ShieldCheck, line1: "Clean &", line2: "Well-Maintained" },
+  { icon: MdOutlineBed, line1: "Comfortable", line2: "Accommodation" },
+  { icon: FiUsers, line1: "Suitable for", line2: "Families & Groups" },
+  { icon: FiMapPin, line1: "Convenient", line2: "Tirumala Location" },
+  { icon: FiShield, line1: "Clean &", line2: "Well-Maintained" },
 ];
 
 export function ContactInfoAndMap() {
@@ -29,22 +31,27 @@ export function ContactInfoAndMap() {
     <div className="space-y-9">
       {/* Contact Information */}
       <div>
-        <div className="inline-flex items-center gap-3">
-          <span className="h-px w-6 bg-gold" aria-hidden="true" />
-          <h2 className="font-serif text-[clamp(1.65rem,2.4vw,2rem)] font-semibold leading-tight text-ink">
-            Contact Information
-          </h2>
+        <div className="text-center lg:text-left">
+          <div className="inline-flex items-center gap-3">
+            <span className="h-px w-6 bg-gold" aria-hidden="true" />
+            <h2 className="font-serif text-[clamp(1.65rem,2.4vw,2rem)] font-semibold leading-tight text-ink">
+              Contact Information
+            </h2>
+            <span className="h-px w-6 bg-gold lg:hidden" aria-hidden="true" />
+          </div>
+          <p className="mt-1.5 font-sans text-[0.9rem] leading-relaxed text-muted">
+            Reach out to us for room enquiries, availability or any assistance
+            regarding your stay at Tirumala.
+          </p>
         </div>
-        <p className="mt-1.5 font-sans text-[0.9rem] leading-relaxed text-muted">
-          Reach out to us for room enquiries, availability or any assistance
-          regarding your stay at Tirumala.
-        </p>
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {/* Our Location Card */}
-          <div className="flex flex-col items-center rounded-xl border border-border bg-beige/45 px-4 py-6 text-center">
+          <TiltCard3D className="h-full" maxTilt={5.5}>
+          <div className="relative flex h-full flex-col items-center overflow-hidden rounded-xl border border-border bg-beige/45 px-4 py-6 text-center">
+            <BorderBeam delaySeconds={0} durationSeconds={9} />
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-forest text-ivory">
-              <MapPin className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+              <FiMapPin className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-3.5 font-sans text-[0.9rem] font-semibold text-ink">
               Our Location
@@ -63,7 +70,7 @@ export function ContactInfoAndMap() {
                     href={`tel:${business.phoneDisplay.replace(/\s+/g, "")}`}
                     className="inline-flex items-center gap-1 hover:text-forest"
                   >
-                    <Phone className="h-3 w-3 text-gold" aria-hidden="true" />
+                    <FiPhone className="h-3 w-3 text-gold" aria-hidden="true" />
                     <span>{business.phoneDisplay}</span>
                   </a>
                 )}
@@ -72,18 +79,21 @@ export function ContactInfoAndMap() {
                     href={`mailto:${business.email}`}
                     className="flex items-center justify-center gap-1 hover:text-forest"
                   >
-                    <Mail className="h-3 w-3 text-gold" aria-hidden="true" />
+                    <FiMail className="h-3 w-3 text-gold" aria-hidden="true" />
                     <span className="truncate">{business.email}</span>
                   </a>
                 )}
               </div>
             )}
           </div>
+          </TiltCard3D>
 
           {/* Check-in / Check-out Card */}
-          <div className="flex flex-col items-center rounded-xl border border-border bg-beige/45 px-4 py-6 text-center">
+          <TiltCard3D className="h-full" maxTilt={5.5}>
+          <div className="relative flex h-full flex-col items-center overflow-hidden rounded-xl border border-border bg-beige/45 px-4 py-6 text-center">
+            <BorderBeam delaySeconds={2.4} durationSeconds={9} />
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold text-ivory">
-              <Clock className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+              <FiClock className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-3.5 font-sans text-[0.9rem] font-semibold text-ink">
               Check-in / Check-out
@@ -99,15 +109,14 @@ export function ContactInfoAndMap() {
               </p>
             </div>
           </div>
+          </TiltCard3D>
 
           {/* Enquire on WhatsApp Card */}
-          <div className="flex flex-col items-center rounded-xl border border-border bg-beige/45 px-4 py-6 text-center">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-forest text-ivory">
-              <MessageCircle
-                className="h-5 w-5"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
+          <TiltCard3D className="h-full" maxTilt={5.5}>
+          <div className="relative flex h-full flex-col items-center overflow-hidden rounded-xl border border-border bg-beige/45 px-4 py-6 text-center">
+            <BorderBeam delaySeconds={4.8} durationSeconds={9} />
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white">
+              <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-3.5 font-sans text-[0.9rem] font-semibold text-ink">
               Enquire on WhatsApp
@@ -121,21 +130,25 @@ export function ContactInfoAndMap() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-forest/40 bg-surface px-3.5 py-1.5 font-sans text-[0.76rem] font-semibold text-ink transition-colors hover:border-forest hover:bg-forest hover:text-ivory"
             >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <FaWhatsapp className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Chat on WhatsApp</span>
-              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              <FiArrowRight className="h-3 w-3" aria-hidden="true" />
             </a>
           </div>
+          </TiltCard3D>
         </div>
       </div>
 
       {/* Find Us on Map */}
       <div>
-        <div className="mb-4 inline-flex items-center gap-3">
-          <span className="h-px w-6 bg-gold" aria-hidden="true" />
-          <h2 className="font-serif text-[clamp(1.65rem,2.4vw,2rem)] font-semibold leading-tight text-ink">
-            Find Us on Map
-          </h2>
+        <div className="mb-4 text-center lg:text-left">
+          <div className="inline-flex items-center gap-3">
+            <span className="h-px w-6 bg-gold" aria-hidden="true" />
+            <h2 className="font-serif text-[clamp(1.65rem,2.4vw,2rem)] font-semibold leading-tight text-ink">
+              Find Us on Map
+            </h2>
+            <span className="h-px w-6 bg-gold lg:hidden" aria-hidden="true" />
+          </div>
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_4px_18px_rgba(37,39,32,0.04)]">
@@ -164,7 +177,7 @@ export function ContactInfoAndMap() {
               className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-ivory px-3.5 py-1.5 font-sans text-[0.78rem] font-semibold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-ivory"
             >
               <span>View on Google Maps</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <FiExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -172,11 +185,14 @@ export function ContactInfoAndMap() {
 
       {/* Quick Information */}
       <div>
-        <div className="mb-4 inline-flex items-center gap-3">
-          <span className="h-px w-6 bg-gold" aria-hidden="true" />
-          <h2 className="font-serif text-[clamp(1.55rem,2.2vw,1.85rem)] font-semibold leading-tight text-ink">
-            Quick Information
-          </h2>
+        <div className="mb-4 text-center lg:text-left">
+          <div className="inline-flex items-center gap-3">
+            <span className="h-px w-6 bg-gold" aria-hidden="true" />
+            <h2 className="font-serif text-[clamp(1.55rem,2.2vw,1.85rem)] font-semibold leading-tight text-ink">
+              Quick Information
+            </h2>
+            <span className="h-px w-6 bg-gold lg:hidden" aria-hidden="true" />
+          </div>
         </div>
 
         <div className="grid grid-cols-2 rounded-xl border border-border/80 bg-surface/70 sm:grid-cols-4">
@@ -193,7 +209,6 @@ export function ContactInfoAndMap() {
               >
                 <Icon
                   className="h-6 w-6 text-gold"
-                  strokeWidth={1.65}
                   aria-hidden="true"
                 />
                 <p className="mt-2 font-sans text-[0.78rem] font-semibold leading-snug text-ink">

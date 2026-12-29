@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileWhatsAppCta } from "@/components/layout/MobileWhatsAppCta";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { AnalyticsScripts } from "@/components/seo/AnalyticsScripts";
 import { business } from "@/data/business";
 import {
   getHotelSchema,
@@ -14,6 +15,7 @@ import {
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-cormorant",
   display: "swap",
@@ -56,9 +58,9 @@ export const metadata: Metadata = {
       "Comfortable accommodation in Balaji Nagar, Tirumala for pilgrims, families and groups visiting Sri Venkateswara Swamy Temple.",
     images: [
       {
-        url: "/images/exterior/sapthagiri-hero-exterior.jpg",
-        width: 1344,
-        height: 756,
+        url: "/images/exterior/sapthagiri-rest-house-exterior.jpg",
+        width: 1672,
+        height: 941,
         alt: "Sapthagiri Rest House exterior facade in Balaji Nagar, Tirumala",
       },
     ],
@@ -68,12 +70,36 @@ export const metadata: Metadata = {
     title: "Sapthagiri Rest House | Comfortable Stay in Tirumala",
     description:
       "Comfortable accommodation in Balaji Nagar, Tirumala for pilgrims, families and groups visiting Sri Venkateswara Swamy Temple.",
-    images: ["/images/exterior/sapthagiri-hero-exterior.jpg"],
+    images: ["/images/exterior/sapthagiri-rest-house-exterior.jpg"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
+  process.env.NEXT_PUBLIC_BING_VERIFICATION
+    ? {
+        verification: {
+          ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
+            ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+            : {}),
+          ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+            ? {
+                other: {
+                  "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION,
+                },
+              }
+            : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -103,6 +129,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <MobileWhatsAppCta />
+        <AnalyticsScripts />
       </body>
     </html>
   );

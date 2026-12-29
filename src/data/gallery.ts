@@ -42,16 +42,16 @@ export const galleryItems: GalleryItem[] = [
   // Row 2 (4 - 2 - 2 - 4)
   {
     id: "exterior-front",
-    src: "/images/exterior/sapthagiri-hero-exterior.jpg",
-    alt: "Front exterior facade of Sapthagiri Rest House in Balaji Nagar, Tirumala with signage, portico entrance, and courtyard greenery.",
+    src: "/images/exterior/sapthagiri-rest-house-exterior.jpg",
+    alt: "Front exterior facade of Sapthagiri Rest House in Balaji Nagar, Tirumala with signage, landscaped garden, and tiled walkway.",
     caption: "Sapthagiri Rest House Exterior",
     category: "Property",
     categories: ["Property", "Surroundings"],
     gridSpan: "col-4",
-    objectPosition: "object-[38%_center]",
+    objectPosition: "object-[50%_36%]",
     featuredOnHome: true,
-    width: 1344,
-    height: 756,
+    width: 1672,
+    height: 941,
   },
   {
     id: "bathroom-washbasin",

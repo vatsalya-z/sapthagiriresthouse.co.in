@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Home } from "lucide-react";
+import { FiChevronRight, FiHome } from "react-icons/fi";
 import { Reveal } from "@/components/ui/Reveal";
 
 export function BlogHero() {
@@ -82,12 +82,12 @@ export function BlogHero() {
                   href="/"
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-forest"
                 >
-                  <Home className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <FiHome className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                   <span>Home</span>
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-muted/70" />
+                <FiChevronRight className="h-3.5 w-3.5 text-muted/70" />
               </li>
               <li aria-current="page" className="font-medium text-ink">
                 Blog

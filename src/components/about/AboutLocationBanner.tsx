@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
+import Link from "next/link";
+import { FiArrowRight, FiMapPin } from "react-icons/fi";
 import { business } from "@/data/business";
 import { LinkButton } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -34,9 +35,8 @@ export function AboutLocationBanner() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
             {/* Left: Location Address */}
             <div className="flex items-start gap-4 lg:col-span-4">
-              <MapPin
+              <FiMapPin
                 className="mt-0.5 h-8 w-8 shrink-0 text-gold"
-                strokeWidth={1.6}
                 aria-hidden="true"
               />
               <div>
@@ -117,6 +117,13 @@ export function AboutLocationBanner() {
                   Stay conveniently in Tirumala and be closer to the spiritual
                   experience of Sri Venkateswara Swamy Temple.
                 </p>
+                <Link
+                  href="/stay-in-balaji-nagar-tirumala"
+                  className="mt-2.5 inline-flex items-center gap-1.5 font-sans text-[0.8rem] font-medium text-gold transition-colors hover:text-ivory"
+                >
+                  <span>Explore Balaji Nagar Stay Guide</span>
+                  <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
@@ -129,9 +136,9 @@ export function AboutLocationBanner() {
                 size="md"
                 className="rounded-lg px-5 py-3 text-ink hover:bg-beige"
               >
-                <MapPin className="h-4 w-4 text-forest" aria-hidden="true" />
+                <FiMapPin className="h-4 w-4 text-forest" aria-hidden="true" />
                 <span>View on Google Maps</span>
-                <ArrowRight className="h-4 w-4 text-forest" aria-hidden="true" />
+                <FiArrowRight className="h-4 w-4 text-forest" aria-hidden="true" />
               </LinkButton>
             </div>
           </div>

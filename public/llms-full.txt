@@ -1,0 +1,74 @@
+# Sapthagiri Rest House — Comprehensive Public Reference
+
+> Full factual reference for search and AI systems summarizing publicly published content on https://sapthagiriresthouse.co.in. Last synchronized: 2026-12-29.
+
+## 1. Organization Overview
+- **Business Name**: Sapthagiri Rest House
+- **Industry**: Hospitality / Pilgrim, Family & Group Accommodation
+- **Official Domain**: https://sapthagiriresthouse.co.in
+- **Physical Address**: Balaji Nagar, Tirumala, Tirupati Urban, Andhra Pradesh 517504, India
+- **Important Locality Note**: Located in **Balaji Nagar, Tirumala Hills (517504)** — distinct from similarly named Balaji Nagar localities in downhill Tirupati city.
+- **Standard Check-in**: 2:00 PM (`14:00`)
+- **Standard Check-out**: 11:00 AM (`11:00`)
+- **Google Business Profile Aggregate Rating**: 4.1 / 5 across 7,875+ reviews (per supplied GMB capture)
+- **Primary Enquiry Workflow**: Direct WhatsApp click-to-chat enquiry and client-side validated enquiry form on `/` and `/contact` (no visitor booking records are stored in an online database).
+
+## 2. Accommodation Categories
+1. **Double Bed Room** (`https://sapthagiriresthouse.co.in/rooms#double-bed-room`)
+   - Bed configuration: 1 Double Bed
+   - Suitability: Individuals, couples, and small families (2–3 guests; confirm exact occupancy on enquiry)
+   - Highlights: Clean Linen, Bedside Table, Seating Chairs
+2. **Multi Bed Room** (`https://sapthagiriresthouse.co.in/rooms#multi-bed-room`)
+   - Bed configuration: Two Double Beds
+   - Suitability: Families and small pilgrim groups (3–4 guests; confirm exact occupancy on enquiry)
+   - Highlights: Two Double Beds, Spacious Floor Plan, Family Friendly
+3. **Group Room** (`https://sapthagiriresthouse.co.in/rooms#group-room`)
+   - Bed configuration: Double Bed & Dedicated Seating Area
+   - Suitability: Pilgrim groups and large families (4+ guests; confirm exact occupancy on enquiry)
+   - Highlights: Dedicated Seating Area, Generous Space, Group Friendly
+
+## 3. Complete Public URL Directory (15 Indexable Pages)
+- **Home**: https://sapthagiriresthouse.co.in/ — Overview, hero exterior photograph, room showcase, 6 hospitality strengths, Google Reviews aggregate card, gallery preview, Tirumala location strip, helpful guides, FAQ, embedded map + enquiry form.
+- **About Us**: https://sapthagiriresthouse.co.in/about — Story, hospitality philosophy, accommodation overview, 6 hospitality strengths, location banner, About FAQs.
+- **Our Rooms**: https://sapthagiriresthouse.co.in/rooms — Interactive room cards with details modal, room facilities, Rooms FAQs, WhatsApp enquiry CTAs.
+- **Group & Family Accommodation**: https://sapthagiriresthouse.co.in/tirumala-group-accommodation — Guide for multi-bed and group stays in Tirumala, planning checklist, Group Stay FAQs.
+- **Stay in Balaji Nagar, Tirumala (517504)**: https://sapthagiriresthouse.co.in/stay-in-balaji-nagar-tirumala — Verified address, postal code disambiguation (Tirumala 517504 vs downhill Tirupati), embedded Google Map, Arrival FAQs.
+- **Property & Accommodation Gallery**: https://sapthagiriresthouse.co.in/gallery — 11 real photographs across Rooms, Property, Bathrooms, Interiors, and Surroundings with category filters and full-screen lightbox.
+- **Tirumala Travel Guide & Blog**: https://sapthagiriresthouse.co.in/blog — Featured guide, search, topic tabs, sidebar categories, Load More pagination, Blog FAQs.
+- **Contact Us & Stay Enquiry**: https://sapthagiriresthouse.co.in/contact — Location, check-in/out card, WhatsApp enquiry card, embedded Google Map, Zod-validated enquiry form, Contact FAQs.
+
+## 4. Published Blog Directory (7 Guides)
+1. **Complete Guide to Visiting Tirumala** (Published: 2026-12-20, 8 min read)
+   - URL: https://sapthagiriresthouse.co.in/blog/complete-guide-to-visiting-tirumala
+   - Summary: Detailed guide covering reaching Tirumala (air, rail, road, Alipiri/Srivari Mettu footpaths), planning darshan via TTD, staying in Balaji Nagar, and packing checklist.
+2. **Best Time to Visit Tirumala** (Published: 2026-12-18, 5 min read)
+   - URL: https://sapthagiriresthouse.co.in/blog/best-time-to-visit-tirumala
+   - Summary: Seasonal hill weather (Oct–Feb winter, Mar–Jun summer, Jul–Sep monsoon) and weekday vs major festival planning.
+3. **How to Choose Comfortable Accommodation in Tirumala** (Published: 2026-12-16, 6 min read)
+   - URL: https://sapthagiriresthouse.co.in/blog/how-to-choose-comfortable-accommodation-in-tirumala
+   - Summary: Matching room layout to group size, verifying check-in timings and Balaji Nagar 517504 locality, reviewing real photos, and confirming details directly.
+4. **How to Plan a Family Trip to Tirumala** (Published: 2026-12-12, 7 min read)
+   - URL: https://sapthagiriresthouse.co.in/blog/how-to-plan-a-family-trip-to-tirumala
+   - Summary: Multi-generation trip pacing, multi-bed accommodation, packing essentials, and regrouping landmarks outside phone-restricted queues.
+5. **Things to Know Before Visiting Tirumala Temple** (Published: 2026-12-10, 6 min read)
+   - URL: https://sapthagiriresthouse.co.in/blog/things-to-know-before-visiting-tirumala-temple
+   - Summary: Traditional dress code, original ID proofs, restricted electronics, laddu prasadam counters, and checking official TTD sources.
+6. **Places to Visit Around Tirumala** (Published: 2026-12-08, 5 min read)
+   - URL: https://sapthagiriresthouse.co.in/blog/places-to-visit-around-tirumala
+   - Summary: Swami Pushkarini, Sri Varahaswami Temple, Akasa Ganga, Papavinasam Theertham, Silathoranam rock arch, and Japali Theertham.
+7. **A Complete Tirumala Darshan Guide** (Published: 2026-12-05, 8 min read)
+   - URL: https://sapthagiriresthouse.co.in/blog/complete-tirumala-darshan-guide
+   - Summary: Overview of Sarva Darshan, Slotted Sarva Darshan, Special Entry Darshan, and Divya Darshan pathways, queue preparation, and post-darshan rest.
+
+## 5. Key Public FAQs
+- **Where is Sapthagiri Rest House located?** Balaji Nagar, Tirumala, Tirupati Urban, Andhra Pradesh 517504, India.
+- **What are the check-in and check-out timings?** Standard check-in is 2:00 PM and check-out is 11:00 AM.
+- **Is accommodation suitable for families and groups?** Yes — Double Bed Rooms, Multi Bed Rooms, and Group Rooms serve individuals, families, and travelling pilgrim groups. Exact occupancy is confirmed on enquiry.
+- **How can I enquire about room availability?** Use the WhatsApp enquiry links or the validated enquiry form on the homepage or `/contact` page.
+- **How do I reach Sapthagiri Rest House?** Use the Google Maps directions link and confirm the postal code is `517504` (Tirumala) rather than downhill Tirupati.
+
+## 6. Content Accuracy & Boundaries
+- No room prices, star classifications, walking distances, travel times, or unverified facility claims are published on this site.
+- Official phone number, WhatsApp number, email, and direct Google Place URL are configurable via environment variables and omitted until verified by the property owner.
+- Legal pages (`/privacy-policy`, `/terms-and-conditions`, `/cancellation-policy`) are marked `noindex` pending finalized owner-approved policy wording and excluded from `sitemap.xml`.
+- Only publicly shareable content is included here. No API keys, credentials, or internal configurations are exposed.

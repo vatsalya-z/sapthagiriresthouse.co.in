@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
+  titleId?: string;
   description?: string;
   align?: "left" | "center";
   tone?: "dark" | "light";
@@ -14,6 +15,7 @@ interface SectionHeadingProps {
 export function SectionHeading({
   eyebrow,
   title,
+  titleId,
   description,
   align = "left",
   tone = "dark",
@@ -38,7 +40,7 @@ export function SectionHeading({
             isCentered && "justify-center"
           )}
         >
-          {showHairlines && (
+          {(showHairlines || isCentered) && (
             <span
               className="h-px w-7 bg-gold/70"
               aria-hidden="true"
@@ -52,15 +54,14 @@ export function SectionHeading({
           >
             {eyebrow}
           </span>
-          {(showHairlines || !isCentered) && (
-            <span
-              className="h-px w-7 bg-gold/70"
-              aria-hidden="true"
-            />
-          )}
+          <span
+            className="h-px w-7 bg-gold/70"
+            aria-hidden="true"
+          />
         </div>
       )}
       <Tag
+        id={titleId}
         className={cn(
           "font-serif text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1.12] tracking-[-0.015em]",
           isLight ? "text-ivory" : "text-ink"

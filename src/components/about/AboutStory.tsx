@@ -1,20 +1,22 @@
 import Image from "next/image";
-import { BedDouble, MapPin, Users } from "lucide-react";
+import { FiMapPin, FiUsers } from "react-icons/fi";
+import { MdOutlineBed } from "react-icons/md";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollDepth3D } from "@/components/ui/ScrollDepth3D";
 
 const storyHighlights = [
   {
-    icon: BedDouble,
+    icon: MdOutlineBed,
     line1: "Comfortable",
     line2: "Accommodation",
   },
   {
-    icon: Users,
+    icon: FiUsers,
     line1: "Suitable for",
     line2: "Families & Groups",
   },
   {
-    icon: MapPin,
+    icon: FiMapPin,
     line1: "Convenient",
     line2: "Tirumala Location",
   },
@@ -23,22 +25,25 @@ const storyHighlights = [
 export function AboutStory() {
   return (
     <section
+      id="our-story"
       aria-labelledby="about-story-heading"
-      className="bg-ivory py-14 sm:py-18 lg:py-22"
+      className="scroll-mt-24 bg-ivory py-14 sm:py-18 lg:py-22"
     >
       <div className="container-editorial">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <Reveal className="lg:col-span-6">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-beige shadow-[0_8px_24px_rgba(37,39,32,0.06)]">
-              <Image
-                src="/images/rooms/double-bed-room.jpg"
-                alt="Clean Double Bed Room interior with white cotton linens, wooden bed, split AC, and two armchairs at Sapthagiri Rest House"
-                fill
-                quality={90}
-                sizes="(max-width: 1023px) 100vw, 48vw"
-                className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
-              />
-            </div>
+            <ScrollDepth3D variant="photo">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-beige shadow-[0_12px_32px_rgba(37,39,32,0.08)]">
+                <Image
+                  src="/images/rooms/double-bed-room.jpg"
+                  alt="Clean Double Bed Room interior with white cotton linens, wooden bed, split AC, and two armchairs at Sapthagiri Rest House"
+                  fill
+                  quality={90}
+                  sizes="(max-width: 1023px) 100vw, 48vw"
+                  className="object-cover transition-transform duration-700 ease-out hover:scale-[1.03]"
+                />
+              </div>
+            </ScrollDepth3D>
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-6">
@@ -76,7 +81,6 @@ export function AboutStory() {
                   >
                     <Icon
                       className="h-7 w-7 shrink-0 text-gold"
-                      strokeWidth={1.65}
                       aria-hidden="true"
                     />
                     <span className="font-sans text-[0.83rem] font-semibold leading-snug text-ink">

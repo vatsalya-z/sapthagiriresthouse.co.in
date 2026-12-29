@@ -3,23 +3,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  ChevronRight,
-  Clock,
-  Home,
-  MessageCircle,
-  User,
-} from "lucide-react";
+  FiArrowLeft,
+  FiArrowRight,
+  FiCalendar,
+  FiChevronRight,
+  FiClock,
+  FiHome,
+  FiUser,
+} from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import {
   blogPosts,
   getBlogPostBySlug,
   getRelatedBlogPosts,
 } from "@/data/blog";
 import { business } from "@/data/business";
+import { getPageKeywords } from "@/data/seo/keywordMap";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
-import { getBlogPostingSchema, getBreadcrumbSchema } from "@/lib/schema";
+import {
+  getBlogPostingSchema,
+  getBreadcrumbSchema,
+  getFAQPageSchema,
+} from "@/lib/schema";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FAQAccordion } from "@/components/ui/FAQAccordion";
+import { BorderBeam } from "@/components/ui/BorderBeam";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BlogBookingCTA } from "@/components/blog/BlogBookingCTA";
 
@@ -38,11 +47,25 @@ export async function generateMetadata({
     return { title: "Article Not Found" };
   }
 
+  const postKeywords = getPageKeywords(`/blog/${post.slug}`);
+
   return {
     title: post.title,
     description: post.excerpt,
+    ...(postKeywords.length > 0 ? { keywords: postKeywords } : {}),
     alternates: {
       canonical: `/blog/${post.slug}`,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
     },
     openGraph: {
       type: "article",
@@ -95,6 +118,9 @@ export default async function BlogArticlePage({
             { name: "Blog", path: "/blog" },
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
+          ...(post.faqs && post.faqs.length > 0
+            ? [getFAQPageSchema(post.faqs)]
+            : []),
         ]}
       />
 
@@ -108,12 +134,12 @@ export default async function BlogArticlePage({
                   href="/"
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-forest"
                 >
-                  <Home className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <FiHome className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                   <span>Home</span>
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-muted/70" />
+                <FiChevronRight className="h-3.5 w-3.5 text-muted/70" />
               </li>
               <li>
                 <Link href="/blog" className="transition-colors hover:text-forest">
@@ -121,7 +147,7 @@ export default async function BlogArticlePage({
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-muted/70" />
+                <FiChevronRight className="h-3.5 w-3.5 text-muted/70" />
               </li>
               <li aria-current="page" className="truncate font-medium text-ink max-w-[16rem] sm:max-w-md">
                 {post.title}
@@ -149,16 +175,16 @@ export default async function BlogArticlePage({
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-border/80 py-3.5 font-sans text-[0.8rem] text-muted">
               <span className="inline-flex items-center gap-1.5 text-ink/85">
-                <User className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                <FiUser className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 <span>{post.author}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                <FiCalendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 <span>Published: {post.publishedDate}</span>
               </span>
               <span>Updated: {post.updatedDate}</span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                <FiClock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                 <span>{post.readTime}</span>
               </span>
             </div>
@@ -243,18 +269,30 @@ export default async function BlogArticlePage({
                 <div className="mt-4 flex flex-wrap items-center gap-3">
                   <Link
                     href="/rooms"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-border bg-ivory px-5 py-2 font-sans text-[0.84rem] font-medium text-ink transition-colors hover:border-forest"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-ivory px-5 py-2 font-sans text-[0.84rem] font-medium text-ink transition-colors hover:border-forest"
                   >
                     <span>Explore Our Rooms</span>
-                    <ArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+                    <FiArrowRight className="h-4 w-4 text-gold" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/tirumala-group-accommodation"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-border bg-ivory px-4 py-2 font-sans text-[0.82rem] font-medium text-ink transition-colors hover:border-forest"
+                  >
+                    <span>Group Stay Guide</span>
+                  </Link>
+                  <Link
+                    href="/stay-in-balaji-nagar-tirumala"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-border bg-ivory px-4 py-2 font-sans text-[0.82rem] font-medium text-ink transition-colors hover:border-forest"
+                  >
+                    <span>Balaji Nagar Guide</span>
                   </Link>
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-forest px-5 py-2 font-sans text-[0.84rem] font-medium text-ivory transition-colors hover:bg-deep-green"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-forest px-5 py-2 font-sans text-[0.84rem] font-medium text-ivory transition-colors hover:bg-deep-green"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <FaWhatsapp className="h-4 w-4" aria-hidden="true" />
                     <span>Enquire on WhatsApp</span>
                   </a>
                 </div>
@@ -265,7 +303,7 @@ export default async function BlogArticlePage({
                   href="/blog"
                   className="inline-flex items-center gap-2 font-sans text-sm font-medium text-forest transition-colors hover:text-deep-green"
                 >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Back to All Articles</span>
                 </Link>
               </div>
@@ -274,24 +312,52 @@ export default async function BlogArticlePage({
         </div>
       </article>
 
+      {/* Article-specific FAQs */}
+      {post.faqs && post.faqs.length > 0 && (
+        <section
+          aria-labelledby="article-faq-heading"
+          className="border-t border-border/80 bg-ivory py-14 sm:py-16"
+        >
+          <div className="container-editorial">
+            <SectionHeading
+              eyebrow="Article FAQs"
+              title="Common Questions About This Guide"
+              titleId="article-faq-heading"
+              description="Quick answers related to the topics covered above."
+              align="center"
+              showHairlines
+            />
+            <div className="mx-auto mt-9 max-w-3xl">
+              <FAQAccordion
+                items={post.faqs}
+                defaultOpenId={post.faqs[0]?.id ?? null}
+              />
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Related Articles */}
       <section
         aria-labelledby="related-articles-heading"
-        className="border-t border-border/80 bg-beige/45 py-12 sm:py-14"
+        className="border-t border-border/80 bg-beige/45 py-14 sm:py-16"
       >
         <div className="container-editorial">
-          <h2
-            id="related-articles-heading"
-            className="font-serif text-[2rem] font-semibold text-ink"
-          >
-            Related Articles
-          </h2>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {relatedPosts.map((rel) => (
+          <SectionHeading
+            eyebrow="Keep Reading"
+            title="Related Articles"
+            titleId="related-articles-heading"
+            description="More helpful Tirumala guides and stay planning tips for your visit."
+            align="center"
+            showHairlines
+          />
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
+            {relatedPosts.map((rel, idx) => (
+              <TiltCard3D key={rel.slug} className="h-full" maxTilt={5}>
               <article
-                key={rel.slug}
-                className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-gold/75"
+                className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-gold/75"
               >
+                <BorderBeam delaySeconds={idx * 2} />
                 <Link
                   href={`/blog/${rel.slug}`}
                   className="relative aspect-[16/10] w-full overflow-hidden bg-beige"
@@ -305,11 +371,11 @@ export default async function BlogArticlePage({
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                 </Link>
-                <div className="flex flex-1 flex-col p-4">
+                <div className="flex flex-1 flex-col p-5">
                   <span className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-gold">
                     {rel.badgeLabel}
                   </span>
-                  <h3 className="mt-1.5 font-serif text-[1.25rem] font-semibold leading-snug text-ink">
+                  <h3 className="mt-1.5 font-serif text-[1.28rem] font-semibold leading-snug text-ink">
                     <Link
                       href={`/blog/${rel.slug}`}
                       className="transition-colors hover:text-forest"
@@ -317,11 +383,24 @@ export default async function BlogArticlePage({
                       {rel.title}
                     </Link>
                   </h3>
-                  <p className="mt-auto pt-3 font-sans text-xs text-muted">
-                    {rel.publishedDate} &middot; {rel.readTime}
-                  </p>
+                  <div className="mt-auto pt-4">
+                    <p className="font-sans text-xs text-muted">
+                      {rel.publishedDate} &middot; {rel.readTime}
+                    </p>
+                    <Link
+                      href={`/blog/${rel.slug}`}
+                      className="mt-2.5 inline-flex min-h-[38px] items-center gap-1.5 font-sans text-[0.82rem] font-semibold text-forest transition-colors hover:text-deep-green"
+                    >
+                      <span>Read More</span>
+                      <FiArrowRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
                 </div>
               </article>
+              </TiltCard3D>
             ))}
           </div>
         </div>

@@ -1,27 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BedDouble, ChevronRight, Clock, Home, MapPin, Users } from "lucide-react";
+import { FiChevronRight, FiClock, FiHome, FiMapPin, FiUsers } from "react-icons/fi";
+import { MdOutlineBed } from "react-icons/md";
 import { business } from "@/data/business";
 import { Reveal } from "@/components/ui/Reveal";
 
 const infoItems = [
   {
-    icon: BedDouble,
+    icon: MdOutlineBed,
     line1: "Clean & Comfortable Rooms",
     line2: null,
   },
   {
-    icon: Users,
+    icon: FiUsers,
     line1: "Suitable for Families & Groups",
     line2: null,
   },
   {
-    icon: MapPin,
+    icon: FiMapPin,
     line1: "Convenient Location",
     line2: `(${business.shortLocation})`,
   },
   {
-    icon: Clock,
+    icon: FiClock,
     line1: `Check-in: ${business.checkInTime}`,
     line2: `Check-out: ${business.checkOutTime}`,
   },
@@ -129,12 +130,12 @@ export function RoomsHero() {
                   href="/"
                   className="inline-flex items-center gap-1.5 transition-colors hover:text-forest"
                 >
-                  <Home className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                  <FiHome className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                   <span>Home</span>
                 </Link>
               </li>
               <li aria-hidden="true">
-                <ChevronRight className="h-3.5 w-3.5 text-muted/70" />
+                <FiChevronRight className="h-3.5 w-3.5 text-muted/70" />
               </li>
               <li aria-current="page" className="font-medium text-ink">
                 Rooms
@@ -161,7 +162,6 @@ export function RoomsHero() {
                 >
                   <Icon
                     className="h-6 w-6 shrink-0 text-gold"
-                    strokeWidth={1.65}
                     aria-hidden="true"
                   />
                   <div className="min-w-0 font-sans text-[0.78rem] font-semibold leading-snug text-ink sm:text-[0.83rem]">
