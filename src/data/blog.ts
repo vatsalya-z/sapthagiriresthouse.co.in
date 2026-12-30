@@ -35,7 +35,7 @@ export const blogPosts: BlogPost[] = [
     updatedISO: "2026-12-20",
     readTime: "8 min read",
     author: "Sapthagiri Rest House Editorial Desk",
-    image: "/images/blog/complete-guide-tirumala.jpg",
+    image: "/images/blog/complete-guide-tirumala-hd.jpg",
     imageAlt:
       "Golden sunrise glowing behind Sri Venkateswara Swamy Temple gopuram and the Tirumala hills.",
     featured: true,
@@ -119,7 +119,7 @@ export const blogPosts: BlogPost[] = [
     updatedISO: "2026-12-18",
     readTime: "5 min read",
     author: "Sapthagiri Rest House Editorial Desk",
-    image: "/images/blog/best-time-tirumala.jpg",
+    image: "/images/blog/best-time-tirumala-hd.jpg",
     imageAlt:
       "Scenic winding ghat road curving through lush green hills of Tirumala.",
     popular: true,

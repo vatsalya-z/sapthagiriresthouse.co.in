@@ -152,7 +152,7 @@ export function BlogDirectory() {
                     alt={featuredBlogPost.imageAlt}
                     fill
                     priority
-                    quality={90}
+                    quality={95}
                     sizes="(max-width: 767px) 100vw, 48vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
@@ -282,7 +282,7 @@ export function BlogDirectory() {
                           src={post.image}
                           alt={post.imageAlt}
                           fill
-                          quality={90}
+                          quality={95}
                           sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 24vw"
                           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                         />
@@ -473,7 +473,7 @@ export function BlogDirectory() {
                           src={post.image}
                           alt={post.imageAlt}
                           fill
-                          quality={85}
+                          quality={95}
                           sizes="80px"
                           className="object-cover transition-transform duration-300 group-hover:scale-105"
                         />

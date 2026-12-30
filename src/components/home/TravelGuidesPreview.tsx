@@ -41,7 +41,7 @@ export function TravelGuidesPreview() {
                     src={post.image}
                     alt={post.imageAlt}
                     fill
-                    quality={85}
+                    quality={95}
                     sizes="(max-width: 767px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />

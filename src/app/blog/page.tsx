@@ -21,7 +21,7 @@ export const metadata = createPageMetadata({
   description:
     "Helpful Tirumala travel guides, temple information, family trip planning advice, and accommodation tips from Sapthagiri Rest House.",
   path: "/blog",
-  image: "/images/blog/complete-guide-tirumala.jpg",
+  image: "/images/blog/complete-guide-tirumala-hd.jpg",
   keywords: getPageKeywords("/blog"),
 });
 

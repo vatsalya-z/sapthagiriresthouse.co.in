@@ -195,7 +195,7 @@ export default async function BlogArticlePage({
                 alt={post.imageAlt}
                 fill
                 priority
-                quality={90}
+                quality={95}
                 sizes="(max-width: 1024px) 100vw, 896px"
                 className="object-cover"
               />
@@ -366,7 +366,7 @@ export default async function BlogArticlePage({
                     src={rel.image}
                     alt={rel.imageAlt}
                     fill
-                    quality={85}
+                    quality={95}
                     sizes="(max-width: 639px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
