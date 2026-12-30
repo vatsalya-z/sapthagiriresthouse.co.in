@@ -63,26 +63,15 @@ export function ContactInfoAndMap() {
               <br />
               Andhra Pradesh {business.address.postalCode}
             </p>
-            {(business.phoneDisplay || business.email) && (
+            {business.email && (
               <div className="mt-3 space-y-1 border-t border-border/80 pt-2.5 text-[0.76rem] text-muted">
-                {business.phoneDisplay && (
-                  <a
-                    href={`tel:${business.phoneDisplay.replace(/\s+/g, "")}`}
-                    className="inline-flex items-center gap-1 hover:text-forest"
-                  >
-                    <FiPhone className="h-3 w-3 text-gold" aria-hidden="true" />
-                    <span>{business.phoneDisplay}</span>
-                  </a>
-                )}
-                {business.email && (
-                  <a
-                    href={`mailto:${business.email}`}
-                    className="flex items-center justify-center gap-1 hover:text-forest"
-                  >
-                    <FiMail className="h-3 w-3 text-gold" aria-hidden="true" />
-                    <span className="truncate">{business.email}</span>
-                  </a>
-                )}
+                <a
+                  href={`mailto:${business.email}`}
+                  className="flex items-center justify-center gap-1 hover:text-forest"
+                >
+                  <FiMail className="h-3 w-3 text-gold" aria-hidden="true" />
+                  <span className="truncate">{business.email}</span>
+                </a>
               </div>
             )}
           </div>
@@ -119,16 +108,25 @@ export function ContactInfoAndMap() {
               <FaWhatsapp className="h-5 w-5" aria-hidden="true" />
             </span>
             <h3 className="mt-3.5 font-sans text-[0.9rem] font-semibold text-ink">
-              Enquire on WhatsApp
+              Call &amp; WhatsApp
             </h3>
-            <p className="mt-1.5 font-sans text-[0.78rem] leading-[1.55] text-ink/80">
+            {business.phoneDisplay && (
+              <a
+                href={`tel:${business.phoneDisplay.replace(/\s+/g, "")}`}
+                className="mt-1.5 inline-flex items-center gap-1.5 font-sans text-[0.84rem] font-semibold text-forest transition-colors hover:text-deep-green"
+              >
+                <FiPhone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                <span>{business.phoneDisplay}</span>
+              </a>
+            )}
+            <p className="mt-1 font-sans text-[0.78rem] leading-[1.55] text-ink/80">
               Get quick assistance for room availability and enquiries.
             </p>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-forest/40 bg-surface px-3.5 py-1.5 font-sans text-[0.76rem] font-semibold text-ink transition-colors hover:border-forest hover:bg-forest hover:text-ivory"
+              className="mt-3.5 inline-flex min-h-[38px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-forest/40 bg-surface px-3.5 py-1.5 font-sans text-[0.76rem] font-semibold text-ink transition-colors hover:border-forest hover:bg-forest hover:text-ivory"
             >
               <FaWhatsapp className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Chat on WhatsApp</span>

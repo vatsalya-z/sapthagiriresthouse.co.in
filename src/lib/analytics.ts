@@ -2,6 +2,7 @@
 
 export type AnalyticsEventName =
   | "whatsapp_click"
+  | "phone_click"
   | "enquiry_form_submit"
   | "room_details_open"
   | "google_maps_click"

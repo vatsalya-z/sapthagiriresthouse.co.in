@@ -161,7 +161,8 @@ export function ContactEnquiryForm({ sticky = true }: { sticky?: boolean } = {})
 
   return (
     <div
-      className={`rounded-2xl border border-border bg-beige/45 p-6 shadow-[0_6px_24px_rgba(37,39,32,0.04)] sm:p-7 ${
+      id={sticky ? "enquiry-form" : undefined}
+      className={`scroll-mt-24 rounded-2xl border border-border bg-beige/45 p-6 shadow-[0_6px_24px_rgba(37,39,32,0.04)] sm:p-7 ${
         sticky ? "lg:sticky lg:top-24" : "h-full"
       }`}
     >

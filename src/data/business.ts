@@ -20,9 +20,10 @@ export const business: BusinessInfo = {
   checkOutISO: "11:00",
   googleRating: 4.1,
   googleReviewCount: "7,875+",
-  // Kept strictly centralized; leave empty until owner verifies the official number.
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
-  phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY ?? "",
+  whatsappNumber:
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "918955696335",
+  phoneDisplay:
+    process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || "+91 89556 96335",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   googleMapsUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ??

@@ -11,7 +11,8 @@
 - **Standard Check-in**: 2:00 PM (`14:00`)
 - **Standard Check-out**: 11:00 AM (`11:00`)
 - **Google Business Profile Aggregate Rating**: 4.1 / 5 across 7,875+ reviews (per supplied GMB capture)
-- **Primary Enquiry Workflow**: Direct WhatsApp click-to-chat enquiry and client-side validated enquiry form on `/` and `/contact` (no visitor booking records are stored in an online database).
+- **Phone / WhatsApp**: +91 89556 96335
+- **Primary Enquiry Workflow**: Direct phone call, WhatsApp click-to-chat enquiry, and client-side validated enquiry form on `/` and `/contact` (no visitor booking records are stored in an online database).
 
 ## 2. Accommodation Categories
 1. **Double Bed Room** (`https://sapthagiriresthouse.co.in/rooms#double-bed-room`)

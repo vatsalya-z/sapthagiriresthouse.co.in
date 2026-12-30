@@ -22,12 +22,25 @@ export function Footer() {
   const whatsappUrl = buildWhatsAppUrl();
 
   const verifiedPlatforms = [
+    ...(business.phoneDisplay
+      ? [
+          {
+            label: `Call Sapthagiri Rest House at ${business.phoneDisplay}`,
+            title: `Call ${business.phoneDisplay}`,
+            href: `tel:${business.phoneDisplay.replace(/\s+/g, "")}`,
+            icon: FiPhone,
+            bgClass: "bg-forest text-ivory hover:bg-deep-green",
+            external: false,
+          },
+        ]
+      : []),
     {
       label: "Enquire with Sapthagiri Rest House on WhatsApp",
       title: "WhatsApp Enquiry",
       href: whatsappUrl,
       icon: FaWhatsapp,
       bgClass: "bg-[#25D366] text-white hover:bg-[#1fb85a]",
+      external: true,
     },
     {
       label: "View Sapthagiri Rest House Google Business Profile & Reviews",
@@ -35,6 +48,7 @@ export function Footer() {
       href: business.googleReviewsUrl,
       icon: FaGoogle,
       bgClass: "bg-[#4285F4] text-white hover:bg-[#3367d6]",
+      external: true,
     },
     {
       label: "Open Sapthagiri Rest House on Google Maps",
@@ -42,6 +56,7 @@ export function Footer() {
       href: business.googleMapsUrl,
       icon: FaMapMarkedAlt,
       bgClass: "bg-[#34A853] text-white hover:bg-[#2a8a43]",
+      external: true,
     },
   ];
 
@@ -69,8 +84,9 @@ export function Footer() {
                     <a
                       key={platform.title}
                       href={platform.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(platform.external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
                       aria-label={platform.label}
                       title={platform.title}
                       className={`inline-flex h-10 w-10 items-center justify-center rounded-full shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${platform.bgClass}`}
@@ -214,7 +230,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border bg-ivory/70">
-        <div className="container-editorial flex flex-col items-start justify-between gap-2 pt-5 pb-24 text-xs text-muted sm:flex-row sm:items-center sm:pb-5">
+        <div className="container-editorial flex flex-col items-start justify-between gap-2 pt-5 pb-24 text-xs text-muted sm:flex-row sm:items-center md:pb-5">
           <p>
             Copyright &copy; {business.copyrightYear} {business.name}. All
             rights reserved.

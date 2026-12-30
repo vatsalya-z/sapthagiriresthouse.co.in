@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiMapPin, FiX } from "react-icons/fi";
+import { FiMapPin, FiPhone, FiX } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { LinkButton } from "@/components/ui/Button";
@@ -129,9 +129,18 @@ export function MobileNavigation({
                 <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                 <span>{business.address.full}</span>
               </p>
-              <p className="mb-4 text-xs font-medium text-ink/80">
+              <p className="mb-3 text-xs font-medium text-ink/80">
                 Check-in: {business.checkInTime} &nbsp;|&nbsp; Check-out: {business.checkOutTime}
               </p>
+              {business.phoneDisplay && (
+                <a
+                  href={`tel:${business.phoneDisplay.replace(/\s+/g, "")}`}
+                  className="mb-4 inline-flex items-center gap-2 font-sans text-sm font-semibold text-forest transition-colors hover:text-deep-green"
+                >
+                  <FiPhone className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <span>{business.phoneDisplay}</span>
+                </a>
+              )}
               <LinkButton
                 href={whatsappUrl}
                 external
