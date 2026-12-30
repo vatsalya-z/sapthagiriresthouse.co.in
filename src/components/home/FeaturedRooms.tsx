@@ -30,7 +30,7 @@ export function FeaturedRooms() {
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-7">
-          {rooms.map((room, index) => {
+          {rooms.slice(0, 3).map((room, index) => {
             const roomWhatsappUrl = buildWhatsAppUrl({ roomName: room.name });
 
             return (

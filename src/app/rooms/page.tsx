@@ -18,7 +18,7 @@ import {
 export const metadata = createPageMetadata({
   title: "Our Rooms",
   description:
-    "Explore Double Bed Room, Multi Bed Room, and Group Room accommodation at Sapthagiri Rest House in Balaji Nagar, Tirumala for pilgrims, families, and groups.",
+    "Explore Double Bed Room, Multi Bed Room, Group Room, Deluxe Room AC, and Super Deluxe Room AC accommodation at Sapthagiri Rest House in Balaji Nagar, Tirumala for pilgrims, families, and groups.",
   path: "/rooms",
   image: "/images/rooms/double-bed-room.jpg",
   keywords: getPageKeywords("/rooms"),
@@ -32,7 +32,7 @@ export default function RoomsPage() {
           getWebPageSchema({
             title: "Rooms at Sapthagiri Rest House",
             description:
-              "Comfortable Double Bed, Multi Bed, and Group Room accommodation at Sapthagiri Rest House in Balaji Nagar, Tirumala.",
+              "Comfortable Double Bed, Multi Bed, Group Room, Deluxe Room AC, and Super Deluxe Room AC accommodation at Sapthagiri Rest House in Balaji Nagar, Tirumala.",
             path: "/rooms",
           }),
           getBreadcrumbSchema([

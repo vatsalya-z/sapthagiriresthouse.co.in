@@ -17,6 +17,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import { MdOutlineBed } from "react-icons/md";
 import { business } from "@/data/business";
+import { rooms } from "@/data/rooms";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 
@@ -88,11 +89,7 @@ const guestOptions = [
   "7+ Guests (Group)",
 ];
 
-const roomOptions = [
-  "Double Bed Room",
-  "Multi Bed Room",
-  "Group Room",
-];
+const roomOptions = rooms.map((r) => r.name);
 
 function formatWhatsAppEnquiry(values: EnquiryFormValues): string {
   const lines = [

@@ -68,12 +68,16 @@ export function RoomsGrid() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        <div className="mt-10 flex flex-wrap items-stretch justify-center gap-6 lg:gap-7">
           {rooms.map((room, index) => {
             const roomWhatsappUrl = buildWhatsAppUrl({ roomName: room.name });
 
             return (
-              <Reveal key={room.id} delay={index * 0.08} className="h-full">
+              <Reveal
+                key={room.id}
+                delay={index * 0.08}
+                className="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.17rem)]"
+              >
                 <TiltCard3D className="h-full" maxTilt={5}>
                 <article
                   id={room.slug}
@@ -93,7 +97,7 @@ export function RoomsGrid() {
                       src={room.image}
                       alt={room.imageAlt}
                       fill
-                      quality={90}
+                      quality={95}
                       sizes="(max-width: 767px) 100vw, 33vw"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
@@ -225,7 +229,7 @@ export function RoomsGrid() {
                   src={selectedRoom.image}
                   alt={selectedRoom.imageAlt}
                   fill
-                  quality={90}
+                  quality={95}
                   sizes="(max-width: 768px) 95vw, 672px"
                   className="object-cover"
                 />

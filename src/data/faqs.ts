@@ -104,7 +104,7 @@ export const roomsFaqs: FAQItem[] = [
     id: "rooms-faq-types",
     question: "What types of rooms are available?",
     answer:
-      "Sapthagiri Rest House offers Double Bed Rooms, Multi Bed Rooms with two double beds, and spacious Group Rooms with a dedicated seating area to suit individuals, families, and pilgrim groups.",
+      "Sapthagiri Rest House offers Double Bed Rooms, Multi Bed Rooms with two double beds, spacious Group Rooms with a dedicated seating area, Deluxe Room AC, and Super Deluxe Room AC to suit individuals, families, and pilgrim groups.",
   },
   {
     id: "rooms-faq-timings",

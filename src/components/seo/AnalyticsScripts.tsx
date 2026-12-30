@@ -1,12 +1,17 @@
 import Script from "next/script";
 
+const DEFAULT_GTM_ID = "GTM-5BF74BWF";
+
 /**
- * Conditionally injects GA4 or GTM only when the corresponding public env var is set.
- * Avoids loading any third-party tracking scripts when unconfigured.
+ * Loads Google Tag Manager (GTM-5BF74BWF by default, overridable via NEXT_PUBLIC_GTM_ID)
+ * and initializes dataLayer / gtag across the site. Optionally loads GA4 when
+ * NEXT_PUBLIC_GA_MEASUREMENT_ID is configured.
  */
 export function AnalyticsScripts() {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  const gtmId = (
+    process.env.NEXT_PUBLIC_GTM_ID?.trim() || DEFAULT_GTM_ID
+  ).replace(/[^A-Za-z0-9-]/g, "");
 
   if (!gaId && !gtmId) {
     return null;
@@ -15,13 +20,20 @@ export function AnalyticsScripts() {
   return (
     <>
       {gtmId && (
-        <Script
-          id="gtm-loader"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId.replace(/[^A-Za-z0-9-]/g, "")}');`,
-          }}
-        />
+        <>
+          <Script
+            id="gtm-datalayer-init"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});gtag('js',new Date());`,
+            }}
+          />
+          <Script
+            id="gtm-script"
+            src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
+            strategy="afterInteractive"
+          />
+        </>
       )}
 
       {gaId && (

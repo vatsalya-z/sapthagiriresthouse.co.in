@@ -28,6 +28,14 @@ const inter = Inter({
   display: "swap",
 });
 
+const gscVerification =
+  process.env.NEXT_PUBLIC_GSC_VERIFICATION?.trim() ||
+  "iJUUL7C6Vx5iFAprejFKaR6B8FQuvMh1RqxUhkQlklo";
+
+const gtmId = (
+  process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-5BF74BWF"
+).replace(/[^A-Za-z0-9-]/g, "");
+
 export const metadata: Metadata = {
   metadataBase: new URL(business.domain),
   title: {
@@ -83,23 +91,16 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ||
-  process.env.NEXT_PUBLIC_BING_VERIFICATION
-    ? {
-        verification: {
-          ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
-            ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
-            : {}),
-          ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
-            ? {
-                other: {
-                  "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION,
-                },
-              }
-            : {}),
-        },
-      }
-    : {}),
+  verification: {
+    google: gscVerification,
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? {
+          other: {
+            "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION,
+          },
+        }
+      : {}),
+  },
 };
 
 export default function RootLayout({
@@ -110,6 +111,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="flex min-h-screen flex-col bg-ivory text-ink antialiased">
+        {gtmId && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        )}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-forest focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-ivory"
