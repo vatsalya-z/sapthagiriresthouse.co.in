@@ -21,9 +21,9 @@ export const business: BusinessInfo = {
   googleRating: 4.1,
   googleReviewCount: "7,875+",
   whatsappNumber:
-    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "918955696335",
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "918955696338",
   phoneDisplay:
-    process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || "+91 89556 96335",
+    process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || "+91 89556 96338",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
   googleMapsUrl:
     process.env.NEXT_PUBLIC_GOOGLE_MAPS_URL ??
